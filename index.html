@@ -130,6 +130,25 @@ footer{font-size:12px;color:var(--ink-soft);padding:0 0 40px}
 .pin{cursor:pointer}
 .place-label{font-family:var(--body);font-size:9.5px;fill:var(--ink-soft);letter-spacing:.06em;text-transform:uppercase}
 @media (prefers-reduced-motion:reduce){.stop{transition:none}}
+
+/* stays */
+.stays{margin:26px auto 8px}
+.stays h2{font-family:var(--display);font-weight:400;font-size:clamp(24px,3.4vw,36px);margin:0 0 12px}
+.staygrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media (max-width:760px){.staygrid{grid-template-columns:1fr}}
+.stay{background:var(--paper-2);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.stay .when{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sea-deep)}
+.stay h3{margin:4px 0 2px;font-size:20px}
+.stay .addr{color:var(--ink-soft);font-size:14px;margin:0 0 10px}
+.stay .addr a{color:var(--sea-deep)}
+.stay dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0 0 10px;font-size:14px}
+.stay dt{font-weight:700}
+.stay dd{margin:0}
+.stay ul{margin:0;padding-left:18px;font-size:14px}
+.stay li{margin:3px 0}
+.rooms{margin:6px 0 10px;border-top:1px dashed var(--line);padding-top:8px}
+.rooms b{font-size:14px}
+.rooms span{display:block;color:var(--ink-soft);font-size:13px}
 </style>
 </head>
 <body>
@@ -170,6 +189,35 @@ footer{font-size:12px;color:var(--ink-soft);padding:0 0 40px}
   </div>
   <div class="daypanel" id="panel" aria-live="polite"></div>
 </main>
+
+<section class="stays wrap" aria-labelledby="stays-h">
+  <h2 id="stays-h">Where we're staying</h2>
+  <div class="staygrid">
+    <article class="stay">
+      <div class="when">Okinawa · Wed 10 – Wed 17 Mar · 7 nights</div>
+      <h3>Aqua Palace Chatan by Coldio Premium</h3>
+      <p class="addr">Kuwae 1-9-37, Chatan, Okinawa · <a href="tel:+815033620171">+81 50 3362 0171</a> · <a href="https://www.google.com/maps/search/?api=1&query=Aqua+Palace+Chatan+by+Coldio+Premium" target="_blank" rel="noopener">Map</a></p>
+      <dl><dt>Check-in</dt><dd>15:00 – 22:00 (early check-in declined)</dd><dt>Check-out</dt><dd>By 11:00</dd><dt>Getting there</dt><dd>About 25 min drive from Naha Airport</dd></dl>
+      <div class="rooms">
+        <b>Annex apartment – booked for 3 adults</b><span>Wei Zhe, Amelia, Dad</span>
+        <b>Annex apartment – booked for 4 adults + 3 children</b><span>Siew Kuan, Wilson, Zhiyan, Yikai · Wei An, Regina, Xuanting</span>
+      </div>
+      <ul><li>No meals included.</li><li>No cots or extra beds.</li><li>Asked for the 2 apartments side by side, and a 2nd parking space.</li></ul>
+    </article>
+    <article class="stay">
+      <div class="when">Tokyo · Wed 17 – Tue 23 Mar · 6 nights</div>
+      <h3>Hotel Mystays Premier Hamamatsucho</h3>
+      <p class="addr">Hamamatsucho 1-8-5, Minato-ku, Tokyo · <a href="tel:+81334322726">+81 3-3432-2726</a> · <a href="https://www.google.com/maps/search/?api=1&query=Hotel+Mystays+Premier+Hamamatsucho" target="_blank" rel="noopener">Map</a></p>
+      <dl><dt>Check-in</dt><dd>From 15:00 (early from 13:00, ¥2,000/hour, ask first)</dd><dt>Check-out</dt><dd>By 11:00</dd><dt>Getting there</dt><dd>Monorail from Haneda to Hamamatsucho, about 20 min, then 5 min walk · Daimon Station also 5 min</dd></dl>
+      <div class="rooms">
+        <b>Renovated Deluxe – 2 double beds + extra bed · 17–23 Mar</b><span>Wei Zhe, Amelia, Dad</span>
+        <b>Renovated Deluxe – 2 double beds + extra bed · 17–20 Mar</b><span>Siew Kuan, Wilson, Zhiyan, Yikai</span>
+        <b>Comfort King with sofa bed · 17–23 Mar</b><span>Wei An, Regina, Xuanting</span>
+      </div>
+      <ul><li>Breakfast not included: buffet ¥2,200 adult, ¥1,450 age 7–12, ¥1,000 age 4–6, free under 4.</li><li>Free luggage storage on the day; free for up to a week if we have a later booking.</li><li>Nearby construction (weekdays 8am–5pm) may be noisy in some rooms.</li></ul>
+    </article>
+  </div>
+</section>
 
 <section class="more wrap">
   <div>
