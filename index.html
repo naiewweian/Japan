@@ -342,6 +342,7 @@ footer .wrap{padding-top:24px;padding-bottom:28px;display:flex;flex-wrap:wrap;ju
 <script>
 (function(){
 const DAYS=[
+ {"n": 0, "dow": "Tue", "date": "9 Mar", "nomap": true, "end": "last", "title": "Night flight from Changi", "blurb": "Meet at Changi Terminal 1 at 22:00 for the 01:10 Scoot flight. Dinner at home first, kids in pyjamas, and everyone sleeps on the plane.", "stops": [{"t": "19:00", "k": "food", "name": "Dinner at home", "note": "Last bag check · passports · kids change into comfy clothes"}, {"t": "21:15", "k": "stop", "name": "Leave home for Changi", "note": "Taxi / Grab to Terminal 1 · each family makes its own way"}, {"t": "22:00", "k": "must", "name": "Meet at Changi Terminal 1, Scoot Rows 5–7", "note": "All 10 of us · check in online beforehand (opens 48 h before) · counters open 2.5–3 h before and close 00:10 sharp"}, {"t": "22:30", "k": "stop", "name": "Check in and drop bags together", "note": "2 bookings, so 2 queues: Wei Zhe's 3, and the other 7"}, {"t": "23:15", "k": "stop", "name": "Immigration, then to the gate", "note": "Toilet stop, fill water bottles, snacks for the kids"}, {"t": "01:10", "k": "must", "name": "Scoot TR834 Singapore → Okinawa", "note": "Wed 10 Mar · lands Naha 08:00 local time"}]},
  {n:1,dow:"Wed",date:"10 Mar",title:"Touchdown in Naha",blurb:"Red-eye in, so an easy first day: the shrine by the sea, a fish lunch at Makishi Market, check in at 3pm, sunset at Araha.",stops:[
   {t:"08:00",k:"stop",name:"Land at Naha Airport",lat:26.2001,lng:127.6466,note:"Breakfast to go in arrivals (pork tamago onigiri / Lawson), then the shuttle to pick up both cars at 09:30",pid:"ChIJjSyLjsRp5TQRkP5WN6rOTFA"},
   {t:"10:30",k:"must",name:"Naminoue Shrine",lat:26.2207,lng:127.6711,note:"Cliff-top shrine and town beach, about 45 min",pid:"ChIJdT8KUYVp5TQRrCRV4eFRanc"},
@@ -497,7 +498,8 @@ function routePts(d){
 const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function drawDay(d){
   ensure(RG(d));layer.innerHTML="";
-  DAYS.forEach(o=>{if(o.n!==d.n&&RG(o)===RG(d))el("path",{d:smooth(routePts(o),false,14),class:"route faint",style:"stroke:#7FA7B3"},layer)});
+  if(d.nomap){d.stops.forEach(s=>s._num=null);return;}
+  DAYS.forEach(o=>{if(o.n!==d.n&&!o.nomap&&RG(o)===RG(d))el("path",{d:smooth(routePts(o),false,14),class:"route faint",style:"stroke:#7FA7B3"},layer)});
   const p=el("path",{d:smooth(routePts(d),false,14),class:"route"},layer);
   if(!reduce&&p.getTotalLength){const len=p.getTotalLength();p.style.strokeDasharray=len;p.style.strokeDashoffset=len;p.getBoundingClientRect();p.style.transition="stroke-dashoffset 1.6s ease-in-out";requestAnimationFrame(()=>{p.style.strokeDashoffset=0});}
   let i=0;
@@ -521,7 +523,7 @@ function renderDay(d){
     const name=s.lat?`<a href="${gmapsStop(s)}" target="_blank" rel="noopener">${esc(s.name)}</a>`:esc(s.name);
     return `<li class="stop ${k[0]}" id="s${idx}" data-i="${idx}"><div class="t">${s.t}</div><div class="n ${num?"":"none"}">${num||(s.k==="hotel"?"★":"")}</div><div><h3>${name}${k[1]?`<span class="tag">${k[1]}</span>`:""}</h3><p>${esc(s.note||"")}</p></div></li>`}).join("");
   const R=REG[RG(d)];const last=d.end==="last";
-  const act=R.nav?`<a class="go" href="${gmapsDay(d)}" target="_blank" rel="noopener">Navigate this day in Google Maps →</a><small>Back by 21:00</small>`:`<small>Trains and walking · tap any stop to open it in Google Maps</small>`;
+  const act=d.nomap?`<small>Taxi or Grab to Changi Terminal 1 · aim to be there by 22:00</small>`:R.nav?`<a class="go" href="${gmapsDay(d)}" target="_blank" rel="noopener">Navigate this day in Google Maps →</a><small>Back by 21:00</small>`:`<small>Trains and walking · tap any stop to open it in Google Maps</small>`;
   const tail=last?"":`<li class="stop hotel"><div class="t">by 21:00</div><div class="n none">★</div><div><h3>Back at ${R.hname}<span class="tag">Base</span></h3><p>${R.back}</p></div></li>`;
   panel.innerHTML=`<div class="date">Day ${d.n} · ${d.dow} ${d.date}</div><h2>${esc(d.title)}</h2><p class="blurb">${esc(d.blurb)}</p>
    <div class="actions">${act}</div>
@@ -530,9 +532,9 @@ function renderDay(d){
 }
 function renderWeek(reg){
   ensure(reg);layer.innerHTML="";const DD=DAYS.filter(o=>RG(o)===reg||(reg==="tyo"&&RG(o)==="kanto"));
-  DD.filter(o=>RG(o)===reg).forEach(o=>el("path",{d:smooth(routePts(o),false,14),class:"route",style:"opacity:.8;stroke-width:2.4"},layer));
+  DD.filter(o=>RG(o)===reg&&!o.nomap).forEach(o=>el("path",{d:smooth(routePts(o),false,14),class:"route",style:"opacity:.8;stroke-width:2.4"},layer));
   DD.forEach(o=>o.stops.forEach(s=>{if(s.k==="must"&&s.lat&&RG(o)===reg){const g=el("g",{class:"pin",transform:`translate(${px(s.lng)},${py(s.lat)})`},layer);el("circle",{r:6,fill:"var(--must)"},g);}}));
-  const head=reg==="oki"?`<div class="date">Okinawa · 10–16 Mar</div><h2>Seven days, nine must-gos</h2>`:`<div class="date">Tokyo · 17–23 Mar</div><h2>Seven days in Tokyo</h2>`;
+  const head=reg==="oki"?`<div class="date">Okinawa · 9–16 Mar</div><h2>Seven days, nine must-gos</h2>`:`<div class="date">Tokyo · 17–23 Mar</div><h2>Seven days in Tokyo</h2>`;
   panel.innerHTML=`${head}<p class="blurb">Yellow dots are the must-go stops. Tap a day to see its route.</p><div class="week">${DD.map(o=>`<button data-n="${o.n}"><div class="d">${o.dow} ${o.date.split(" ")[0]}<small>Day ${o.n}</small></div><div class="m"><b>${esc(o.title)}</b>${o.stops.filter(s=>s.k==="must").map(s=>"★ "+esc(s.name)).join(" · ")||"No must-gos — easy day"}</div></button>`).join("")}</div>`;
   panel.querySelectorAll(".week button").forEach(b=>b.addEventListener("click",()=>go("day-"+b.dataset.n)));
 }
