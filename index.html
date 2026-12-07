@@ -8,220 +8,242 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
+/* VOICE everyday travel, made to look like a proper trip dossier for the family
+   IDEA an airline-style itinerary: a route line of stops, boarding-pass flight cards, a day-by-day planner
+   PICTURE the route band SIN → Okinawa → Tokyo → SIN across the hero, then the live sketch map beside each day
+   COLOUR white ground, deep indigo #13213C leading in full-width bands, vermilion #D63A2F accent, sea teal for Okinawa
+   TYPE Zen Kaku Gothic New 900 for display, 400/500/700 for text
+   LAYOUT laptop: hero band with title left and countdown right, route band under it; planner map left, day right. phone: stacked, map above the day */
 :root{
-  /* Ryukyu sea-glass world: deep indigo ink on misty paper, Shuri vermilion for routes,
-     category colours match the family spreadsheet (yellow must-go, light blue consider, light red food, green playground).
-     Layout: hand-drawn island map on the left, the day's stops on the right; stacks on phones. */
-  --paper:#EAF2EF;
-  --paper-2:#F7FAF8;
-  --ink:#122338;
-  --ink-soft:#4A5B6E;
-  --sea:#BFDCE0;
-  --sea-deep:#2A6F86;
-  --land:#F4E6C6;
-  --shuri:#C8412B;
-  --must:#F2C94C;
-  --consider:#9DD1EC;
-  --food:#F4ADA5;
-  --play:#A8D3AE;
-  --line:#C9D6D2;
-  --display:"Dela Gothic One","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --bg:#FFFFFF;--surface:#F5F6F9;--ink:#13213C;--ink-soft:#56607A;--line:#E1E4EC;
+  --indigo:#13213C;--indigo-2:#1E3158;--shuri:#D63A2F;--sea-deep:#2F7F8F;
+  --paper:#FFFFFF;--paper-2:#FFFFFF;--land:#F3EBD9;--sea:#CFE4E8;
+  --must:#F2C94C;--consider:#9DD1EC;--food:#F4ADA5;--play:#A8D3AE;
+  --display:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
   --body:"Zen Kaku Gothic New","Hiragino Sans","Segoe UI",system-ui,sans-serif;
   color-scheme:light;
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 :focus-visible{outline:3px solid var(--shuri);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+@media (max-width:600px){.wrap{padding-left:16px;padding-right:16px}}
+h2.sec{font-family:var(--display);font-weight:900;font-size:clamp(26px,3vw,34px);line-height:1.1;letter-spacing:-.01em;margin:0 0 4px}
+p.secsub{color:var(--ink-soft);margin:0 0 20px;max-width:70ch}
+.band{padding:clamp(36px,5vw,64px) 0}
+.band.alt{background:var(--surface)}
+
+/* top bar */
+.topbar{background:var(--indigo);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
+.brand{font-weight:900;font-size:17px;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.brand i{width:14px;height:14px;border-radius:50%;background:var(--shuri);display:inline-block}
+.topnav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.topnav::-webkit-scrollbar{display:none}
+.topnav a{color:#C9D2E6;text-decoration:none;font-size:14px;font-weight:500;padding:6px 10px;border-radius:8px;white-space:nowrap}
+@media (max-width:600px){.topnav{display:none}}
+.topnav a:hover{color:#fff;background:rgba(255,255,255,.08)}
 
 /* hero */
-header.hero{padding:36px 0 18px}
-.kicker{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--sea-deep)}
-h1{font-family:var(--display);font-weight:400;font-size:clamp(40px,7.2vw,88px);line-height:.98;margin:10px 0 14px;text-wrap:balance;letter-spacing:-.01em}
-h1 .red{color:var(--shuri)}
-.hero-row{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:flex-end;justify-content:space-between}
-.lede{max-width:58ch;color:var(--ink-soft);margin:0}
-.count{display:flex;gap:10px;align-items:baseline;background:var(--ink);color:var(--paper-2);padding:12px 18px;border-radius:14px}
-.count b{font-family:var(--display);font-weight:400;font-size:40px;line-height:1;font-variant-numeric:tabular-nums}
-.count span{font-size:13px;opacity:.85;max-width:16ch;line-height:1.3}
-.crew{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
-.crew li{background:var(--paper-2);border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 4px;font-size:14px;display:flex;gap:8px;align-items:center}
-.crew li i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--paper-2);background:var(--sea-deep)}
-.crew li.k i{background:var(--shuri)}
-.crew li small{color:var(--ink-soft)}
+.hero{background:var(--indigo);color:#fff;padding:clamp(28px,4vw,52px) 0 0}
+.herogrid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:end}
+@media (max-width:760px){.herogrid{grid-template-columns:1fr}}
+.hero h1{font-family:var(--display);font-weight:900;font-size:clamp(38px,6vw,68px);line-height:1.02;letter-spacing:-.02em;margin:0 0 12px}
+.hero .lede{color:#C9D2E6;max-width:62ch;margin:0;font-size:17px}
+.stats{display:grid;grid-template-columns:repeat(3,auto);gap:0;border:1px solid rgba(255,255,255,.16);border-radius:14px;overflow:hidden}
+.stats div{padding:12px 18px;border-left:1px solid rgba(255,255,255,.16)}
+.stats div:first-child{border-left:0;background:var(--shuri)}
+.stats b{display:block;font-size:30px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.stats span{font-size:13px;color:#DCE2F0;white-space:nowrap}
+.route-band{margin-top:clamp(26px,4vw,44px);border-top:1px solid rgba(255,255,255,.14);padding:22px 0 26px}
+.rline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+.rline::before{content:"";position:absolute;left:10%;right:10%;top:9px;height:3px;background:linear-gradient(90deg,#fff 0 22%,var(--sea-deep) 22% 50%,var(--shuri) 50% 78%,#fff 78%);border-radius:2px;opacity:.9}
+.rstop{position:relative;text-align:center;padding:0 6px}
+.rstop i{display:block;width:21px;height:21px;margin:0 auto 10px;border-radius:50%;background:var(--indigo);border:3px solid #fff;position:relative}
+.rstop.oki i{border-color:#6FC1CF}.rstop.tyo i{border-color:var(--shuri);background:var(--shuri)}
+.rstop b{display:block;font-size:15px;font-weight:700}
+.rstop span{display:block;font-size:13px;color:#C9D2E6}
+@media (max-width:640px){.rline{grid-template-columns:1fr;gap:12px}.rline::before{left:9px;right:auto;top:10px;bottom:10px;width:3px;height:auto;background:#fff}.rstop{display:grid;grid-template-columns:21px minmax(0,1fr);column-gap:12px;text-align:left;align-items:start}.rstop i{margin:0;grid-row:1 / span 2}.rstop b,.rstop span{grid-column:2}}
 
-/* timeline strip */
-.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 8px}
-.strip div{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
-.strip b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--sea-deep)}
-@media (max-width:760px){.strip{grid-template-columns:repeat(2,1fr)}}
+/* travellers */
+.crewband{background:var(--surface);border-bottom:1px solid var(--line)}
+.crewband .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;padding-top:16px;padding-bottom:16px;align-items:center}
+.crewband h3{margin:0;font-size:13px;font-weight:700;color:var(--ink-soft)}
+.fam{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fam b{font-size:13px;color:var(--ink-soft);font-weight:500;margin-right:2px}
+.crew{display:contents}
+.p{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 3px;font-size:14px;white-space:nowrap}
+.p i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff;background:var(--indigo-2)}
+.p.k i{background:var(--shuri)}
+.p small{color:var(--ink-soft)}
 
-/* tabs */
-nav.days{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(6px);padding:12px 0;margin-top:14px;border-bottom:1px solid var(--line)}
-.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+/* planner tabs */
+nav.days{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 0}
 .tabs::-webkit-scrollbar{display:none}
-.tab{flex:0 0 auto;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:12px;padding:7px 12px;font-family:var(--body);font-size:14px;cursor:pointer;text-align:left;line-height:1.2}
-.tab b{display:block;font-family:var(--display);font-weight:400;font-size:18px}
-.tab[aria-selected="true"]{background:var(--ink);color:var(--paper-2)}
-.tab:hover{border-color:var(--shuri)}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:6px 12px;font-family:var(--body);font-size:12.5px;cursor:pointer;text-align:left;line-height:1.25;color:var(--ink-soft)}
+.tab b{display:block;font-weight:700;font-size:15px;color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--indigo);border-color:var(--indigo);color:#C9D2E6}
+.tab[aria-selected="true"] b{color:#fff}
+.tab:hover{border-color:var(--indigo)}
+#tab-week,#tab-tokyo{background:var(--surface);border-style:dashed}
+#tab-tokyo{margin-left:14px}
+#tab-week[aria-selected="true"],#tab-tokyo[aria-selected="true"]{background:var(--shuri);border-color:var(--shuri);border-style:solid;color:#fff}
 
-/* main grid */
-main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;padding:22px 0 40px}
-@media (max-width:900px){main{grid-template-columns:1fr}}
-.mapcard{background:var(--sea);border-radius:22px;position:relative;overflow:hidden;align-self:start;position:sticky;top:86px}
+/* planner grid */
+main.planner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;padding-top:28px;padding-bottom:56px}
+@media (max-width:900px){main.planner{grid-template-columns:1fr}}
+.mapcard{background:var(--sea);border-radius:16px;position:sticky;top:84px;overflow:hidden;align-self:start;border:1px solid var(--line)}
 @media (max-width:900px){.mapcard{position:relative;top:0}}
 .mapcard svg{display:block;width:100%;height:auto}
-.legend{position:absolute;left:14px;bottom:12px;display:flex;flex-wrap:wrap;gap:6px;max-width:70%}
-.legend span{font-size:11px;background:var(--paper-2);border-radius:999px;padding:2px 8px;display:flex;gap:5px;align-items:center}
+.legend{position:absolute;left:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:6px;max-width:75%}
+.legend span{font-size:12px;background:#fff;border-radius:999px;padding:2px 9px;display:flex;gap:6px;align-items:center;border:1px solid var(--line)}
 .legend i{width:10px;height:10px;border-radius:50%;display:inline-block;border:1.5px solid var(--ink)}
-.compass{position:absolute;right:16px;top:14px;font-family:var(--display);font-size:13px;color:var(--sea-deep);text-align:center;line-height:1}
+.compass{position:absolute;right:14px;top:12px;font-weight:900;font-size:13px;color:var(--ink);text-align:center;line-height:1;background:#fff;border-radius:8px;padding:6px 7px;border:1px solid var(--line)}
 
-.daypanel h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,3.6vw,42px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
-.daypanel .date{font-weight:700;color:var(--shuri);letter-spacing:.06em;text-transform:uppercase;font-size:13px}
-.daypanel p.blurb{color:var(--ink-soft);margin:6px 0 14px;max-width:60ch}
-.go{display:inline-flex;gap:8px;align-items:center;background:var(--shuri);color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:12px;font-size:15px}
-.go:hover{filter:brightness(1.08)}
+.daypanel h2{font-family:var(--display);font-weight:900;font-size:clamp(28px,3.2vw,40px);line-height:1.08;letter-spacing:-.01em;margin:4px 0 8px;text-wrap:balance}
+.daypanel .date{font-weight:700;color:var(--shuri);font-size:14px}
+.daypanel p.blurb{color:var(--ink-soft);margin:0 0 16px;max-width:62ch}
+.go{display:inline-flex;gap:8px;align-items:center;background:var(--indigo);color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:10px;font-size:15px}
+.go:hover{background:var(--indigo-2)}
 .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
-.actions small{color:var(--ink-soft)}
-
-ol.stops{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.stop{display:grid;grid-template-columns:58px 30px 1fr;gap:10px;align-items:start;background:var(--paper-2);border:1px solid var(--line);border-left:6px solid var(--line);border-radius:12px;padding:10px 12px;transition:transform .15s ease, box-shadow .15s ease}
-.stop:hover,.stop.hl{transform:translateX(3px);box-shadow:0 4px 14px rgba(18,35,56,.10)}
-.stop .t{font-variant-numeric:tabular-nums;font-weight:700;font-size:14px;padding-top:3px}
-.stop .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--paper-2);font-size:12px;font-weight:700;margin-top:1px}
-.stop .n.none{background:transparent;color:var(--ink-soft);border:1.5px dashed var(--ink-soft)}
-.stop h3{margin:0;font-size:16px;line-height:1.3}
-.stop h3 a{text-decoration:none;border-bottom:1px dotted var(--ink-soft)}
+.actions small{color:var(--ink-soft);font-size:13px}
+ol.stops{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.stop{display:grid;grid-template-columns:62px 28px minmax(0,1fr);gap:12px;align-items:start;padding:12px 8px 12px 10px;border-bottom:1px solid var(--line);border-left:4px solid transparent;transition:background .15s ease}
+.stop:hover,.stop.hl{background:var(--surface)}
+.stop .t{font-variant-numeric:tabular-nums;font-weight:700;font-size:15px;padding-top:2px;white-space:nowrap}
+.stop .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--indigo);color:#fff;font-size:12px;font-weight:700}
+.stop .n.none{background:transparent;color:var(--ink-soft);border:1.5px dashed #AAB2C5}
+.stop h3{margin:0;font-size:16px;line-height:1.35;font-weight:700}
+.stop h3 a{text-decoration:none;border-bottom:1px solid #C6CCDA}
 .stop h3 a:hover{color:var(--shuri);border-color:var(--shuri)}
 .stop p{margin:2px 0 0;font-size:14px;color:var(--ink-soft)}
-.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:1px 7px;border-radius:999px;margin-left:6px;vertical-align:2px;color:var(--ink)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:6px;margin-left:8px;vertical-align:2px;color:var(--ink)}
 .must{border-left-color:var(--must)} .must .tag{background:var(--must)}
 .consider{border-left-color:var(--consider)} .consider .tag{background:var(--consider)}
 .food{border-left-color:var(--food)} .food .tag{background:var(--food)}
 .play{border-left-color:var(--play)} .play .tag{background:var(--play)}
-.opt{border-left-color:#D9DEE4} .opt .tag{background:#E3E7EC}
-.hotel{border-left-color:var(--ink)} .hotel .tag{background:var(--ink);color:var(--paper-2)}
-
-/* week overview */
-.week{display:grid;gap:8px}
-.week button{all:unset;cursor:pointer;display:grid;grid-template-columns:90px 1fr;gap:12px;background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.week button:hover{border-color:var(--shuri)}
+.opt .tag{background:#E8EBF1}
+.hotel{border-left-color:var(--indigo)} .hotel .tag{background:var(--indigo);color:#fff}
+.week{display:grid;border-top:1px solid var(--line)}
+.week button{all:unset;cursor:pointer;display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:12px 8px;border-bottom:1px solid var(--line)}
+.week button:hover{background:var(--surface)}
 .week button:focus-visible{outline:3px solid var(--shuri)}
-.week .d{font-family:var(--display);font-size:18px;color:var(--shuri)}
-.week .d small{display:block;font-family:var(--body);font-size:12px;color:var(--ink-soft)}
-.week .m{font-size:14px}
-.week .m b{display:block;font-size:15px}
-
-section.more{border-top:1px solid var(--line);padding:30px 0 50px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-@media (max-width:900px){section.more{grid-template-columns:1fr}}
-section.more h4{font-family:var(--display);font-weight:400;font-size:20px;margin:0 0 8px}
-section.more p,section.more li{font-size:14px;color:var(--ink-soft)}
-section.more ul{padding-left:18px;margin:0}
-footer{font-size:12px;color:var(--ink-soft);padding:0 0 40px}
+.week .d{font-weight:900;font-size:18px;color:var(--shuri)}
+.week .d small{display:block;font-weight:500;font-size:13px;color:var(--ink-soft)}
+.week .m{font-size:14px;color:var(--ink-soft)}
+.week .m b{display:block;font-size:16px;color:var(--ink)}
 
 /* map drawing */
 .route{fill:none;stroke:var(--shuri);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
-.route.faint{stroke-width:2;opacity:.35}
+.route.faint{stroke-width:2;opacity:.3}
 .pin circle{stroke:var(--ink);stroke-width:1.6}
 .pin text{font-family:var(--body);font-weight:700;font-size:10px;text-anchor:middle;dominant-baseline:central;fill:var(--ink);pointer-events:none}
 .pin.hl circle{stroke:var(--shuri);stroke-width:3}
 .pin{cursor:pointer}
-.place-label{font-family:var(--body);font-size:9.5px;fill:var(--ink-soft);letter-spacing:.06em;text-transform:uppercase}
+.place-label{font-family:var(--body);font-size:10px;font-weight:700;fill:#4C5873;letter-spacing:.05em;text-transform:uppercase;paint-order:stroke;stroke:rgba(255,255,255,.7);stroke-width:3px}
 @media (prefers-reduced-motion:reduce){.stop{transition:none}}
 
+/* flights: boarding passes */
+.flgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:1000px){.flgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.flgrid{grid-template-columns:1fr}}
+.flc{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.flc .d{background:var(--indigo);color:#fff;font-size:13px;font-weight:700;padding:8px 14px;display:flex;justify-content:space-between}
+.flc b.no{display:block;font-size:20px;font-weight:900;padding:12px 14px 0}
+.flc .rt{color:var(--ink-soft);padding:2px 14px 12px;font-size:14px;border-bottom:1px dashed var(--line)}
+.flc .who{display:flex;flex-wrap:wrap;gap:4px;padding:12px 14px}
+.flc .who span{background:var(--surface);border-radius:6px;padding:1px 8px;font-size:13px}
+.flc .st{margin:auto 14px 14px;font-size:13px;font-weight:700;padding:4px 10px;border-radius:6px;align-self:flex-start}
+.st.ok{background:#DDF1E3;color:#14532D}.st.todo{background:#FDE7D3;color:#8A3B0A}
+
 /* stays */
-.stays{margin:26px auto 8px}
-.stays h2{font-family:var(--display);font-weight:400;font-size:clamp(24px,3.4vw,36px);margin:0 0 12px}
-.staygrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-@media (max-width:760px){.staygrid{grid-template-columns:1fr}}
-.stay{background:var(--paper-2);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
-.stay .when{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sea-deep)}
-.stay h3{margin:4px 0 2px;font-size:20px}
-.stay .addr{color:var(--ink-soft);font-size:14px;margin:0 0 10px}
-.stay .addr a{color:var(--sea-deep)}
-.stay dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0 0 10px;font-size:14px}
-.stay dt{font-weight:700}
-.stay dd{margin:0}
-.stay ul{margin:0;padding-left:18px;font-size:14px}
+.staygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media (max-width:820px){.staygrid{grid-template-columns:1fr}}
+.stay{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;border-top:5px solid var(--sea-deep)}
+.stay+.stay{border-top-color:var(--shuri)}
+.stay .when{font-size:14px;font-weight:700;color:var(--sea-deep)}
+.stay+.stay .when{color:var(--shuri)}
+.stay h3{margin:4px 0 4px;font-size:22px;font-weight:900;line-height:1.2}
+.stay .addr{color:var(--ink-soft);font-size:14px;margin:0 0 12px}
+.stay .addr a{color:var(--ink);font-weight:500}
+.stay dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0 0 14px;font-size:14px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stay dt{font-weight:700;white-space:nowrap}
+.stay dd{margin:0;color:var(--ink-soft)}
+.stay ul{margin:0;padding-left:18px;font-size:14px;color:var(--ink-soft)}
 .stay li{margin:3px 0}
-.rooms{margin:6px 0 10px;border-top:1px dashed var(--line);padding-top:8px}
-.rooms b{font-size:14px}
-.rooms span{display:block;color:var(--ink-soft);font-size:13px}
-
-.held{margin-top:16px;background:var(--paper-2);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
-.held h3{margin:0 0 4px;font-size:18px}
-.held p{margin:0 0 10px;color:var(--ink-soft);font-size:14px}
-.held h4{margin:14px 0 6px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--sea-deep)}
+.rooms{margin:0 0 14px;display:grid;gap:8px}
+.rooms b{font-size:14px;display:block}
+.rooms span{display:block;color:var(--ink-soft);font-size:14px;margin-top:-6px}
+.ph{display:inline-block;margin:0 0 12px;font-size:13px;font-weight:700;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 10px;text-decoration:none;white-space:nowrap;background:#fff}
+.ph:hover{border-color:var(--ink)}
+.held{margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.held h3{margin:0 0 4px;font-size:20px;font-weight:900}
+.held p{margin:0 0 12px;color:var(--ink-soft);font-size:14px}
+.held h4{margin:18px 0 8px;font-size:15px;font-weight:700;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.held h4 .ph{margin:0}
 .tblwrap{overflow-x:auto}
-.held table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:620px}
-.held th,.held td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-.held th{font-size:12px;color:var(--ink-soft);font-weight:700}
-.held td.d{white-space:nowrap}
+.held table{width:100%;border-collapse:collapse;font-size:14px;min-width:660px}
+.held th,.held td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.held th{font-size:13px;color:var(--ink-soft);font-weight:700;background:var(--surface)}
 .held td.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
-.tag.keep{background:#CDEBD3;color:#14532D}
-.tag.back{background:#F3E3C3;color:#7A4B00}
-.ph{display:inline-block;margin-top:4px;font-size:12px;font-weight:700;color:var(--sea-deep);background:#E1EFF2;border-radius:999px;padding:2px 10px;text-decoration:none;white-space:nowrap}
-.ph:hover{background:#CFE5EA}
-.stay .ph{margin:0 0 10px}
+.held td.d{white-space:nowrap}
+.held td .ph{margin:6px 0 0;font-size:12px;padding:2px 8px}
+.tag.keep{background:#DDF1E3;color:#14532D;margin:0}
+.tag.back{background:#F1F2F6;color:#56607A;margin:0}
 
-/* flights + tokyo days */
-.fl{margin:26px auto 8px}
-.fl h2,.tk h2{font-family:var(--display);font-weight:400;font-size:clamp(24px,3.4vw,36px);margin:0 0 12px}
-.flgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-@media (max-width:900px){.flgrid{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:520px){.flgrid{grid-template-columns:1fr}}
-.flc{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px}
-.flc .d{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sea-deep)}
-.flc b.no{display:block;font-size:17px;margin:2px 0}
-.flc .rt{color:var(--ink-soft);margin-bottom:6px}
-.flc .who{display:flex;flex-wrap:wrap;gap:4px}
-.flc .who span{background:#E1EFF2;border-radius:999px;padding:1px 8px;font-size:12.5px}
-.flc .st{margin-top:6px;font-size:12px;font-weight:700}
-.st.ok{color:#14532D}.st.todo{color:#9A3412}
-.tk{margin:26px auto 8px}
-.tk .lede2{color:var(--ink-soft);margin:-4px 0 12px;max-width:70ch}
-.tkdays{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-@media (max-width:860px){.tkdays{grid-template-columns:1fr}}
-.tkd{background:var(--paper-2);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
-.tkd h3{margin:0;font-size:18px}
-.tkd .sub{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--shuri);margin-bottom:6px}
-.tkd ol{list-style:none;margin:6px 0 0;padding:0}
-.tkd li{display:grid;grid-template-columns:52px 1fr;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
-.tkd li:first-child{border-top:0}
-.tkd li time{font-weight:700;font-variant-numeric:tabular-nums}
-.tkd li small{display:block;color:var(--ink-soft);font-size:12.5px}
-.tkd .tip{margin-top:8px;font-size:13px;background:#FFF6DA;border-radius:10px;padding:6px 10px}
+/* notes */
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+@media (max-width:900px){.more{grid-template-columns:1fr}}
+.more h4{font-weight:900;font-size:19px;margin:0 0 8px}
+.more p,.more li{font-size:15px;color:var(--ink-soft)}
+.more ul{padding-left:18px;margin:0}
+.more li{margin:4px 0}
+footer{background:var(--indigo);color:#C9D2E6;font-size:14px}
+footer .wrap{padding-top:24px;padding-bottom:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 </style>
 </head>
 <body>
-<header class="hero wrap">
-  <div class="kicker">Tan family trip · 10–23 March 2027</div>
-  <h1>Okinawa, <span class="red">all ten</span> of us.</h1>
-  <div class="hero-row">
-    <p class="lede">Seven days on the island from our base at Aqua Palace in Chatan, with the big sights on weekdays to dodge the crowds, then seven days in Tokyo from Hamamatsucho. Pick a day to see the route drawn on the map, tap any stop to open it in Google Maps, or use the red button to navigate the whole day.</p>
-    <div class="count" aria-live="polite"><b id="cd">–</b><span id="cdl">days until we fly from Changi</span></div>
+<div class="topbar"><div class="wrap"><div class="brand"><i aria-hidden="true"></i>Tan Family · Japan 2027</div>
+<nav class="topnav" aria-label="Sections"><a href="#plan">Itinerary</a><a href="#fl-h">Flights</a><a href="#stays-h">Stays</a><a href="#notes">Notes</a></nav></div></div>
+<header class="hero">
+ <div class="wrap">
+  <div class="herogrid">
+   <div>
+    <h1>Okinawa &amp; Tokyo<br>10–23 March 2027</h1>
+    <p class="lede">Seven days on Okinawa from Aqua Palace in Chatan, then seven days in Tokyo from Hamamatsucho. Pick a day below to see its route on the map; tap any stop to open it in Google Maps.</p>
+   </div>
+   <div class="stats" aria-live="polite">
+    <div><b id="cd">–</b><span id="cdl">days to go</span></div>
+    <div><b>14</b><span>days</span></div>
+    <div><b>10</b><span>travellers</span></div>
+   </div>
   </div>
-  <ul class="crew" aria-label="Who is coming">
-    <li><i>WZ</i>Wei Zhe</li><li><i>AM</i>Amelia <small>SIL</small></li><li><i>DA</i>Dad <small>70</small></li>
-    <li><i>SK</i>Siew Kuan</li><li><i>WI</i>Wilson <small>BIL</small></li><li class="k"><i>ZY</i>Zhiyan <small>4</small></li><li class="k"><i>YK</i>Yikai <small>10</small></li>
-    <li><i>WA</i>Wei An</li><li><i>RE</i>Regina</li><li class="k"><i>XT</i>Xuanting <small>3</small></li>
-  </ul>
-  <div class="strip">
-    <div><b>Wed 10 Mar</b>Scoot TR834 · SIN 01:10 → OKA</div>
-    <div><b>10–17 Mar</b>Okinawa · 2 cars · Aqua Palace</div>
-    <div><b>Wed 17 Mar</b>JAL JL904 · OKA 11:15 → HND 13:30</div>
-    <div><b>Tue 23 Mar</b>ZIPAIR ZG053 · NRT 16:35 → SIN 23:10</div>
+  <div class="route-band">
+   <div class="rline">
+    <div class="rstop"><i></i><b>Singapore</b><span>Depart Tue 9 Mar, night · Scoot TR834</span></div>
+    <div class="rstop oki"><i></i><b>Okinawa</b><span>10–17 Mar · Aqua Palace, Chatan · 2 cars</span></div>
+    <div class="rstop tyo"><i></i><b>Tokyo</b><span>17–23 Mar · MyStays Hamamatsucho · JAL JL904 in</span></div>
+    <div class="rstop"><i></i><b>Siew Kuan's family home</b><span>Sat 20 Mar · flight to book</span></div>
+    <div class="rstop"><i></i><b>Singapore</b><span>Tue 23 Mar · ZIPAIR ZG053, lands 23:10</span></div>
+   </div>
   </div>
+ </div>
 </header>
+<div class="crewband"><div class="wrap">
+ <h3>Travellers</h3>
+ <div class="fam"><span class="p"><i>WZ</i>Wei Zhe</span><span class="p"><i>AM</i>Amelia <small>SIL</small></span><span class="p"><i>DA</i>Dad <small>70</small></span></div>
+ <div class="fam"><span class="p"><i>SK</i>Siew Kuan</span><span class="p"><i>WI</i>Wilson <small>BIL</small></span><span class="p k"><i>ZY</i>Zhiyan <small>4</small></span><span class="p k"><i>YK</i>Yikai <small>10</small></span></div>
+ <div class="fam"><span class="p"><i>WA</i>Wei An</span><span class="p"><i>RE</i>Regina</span><span class="p k"><i>XT</i>Xuanting <small>3</small></span></div>
+</div></div>
 
-<nav class="days" aria-label="Choose a day">
+<nav class="days" id="plan" aria-label="Choose a day">
   <div class="wrap"><div class="tabs" role="tablist" id="tabs"></div></div>
 </nav>
 
-<main class="wrap">
+<main class="wrap planner">
   <div class="mapcard">
     <div class="compass" aria-hidden="true">N<br>↑</div>
     <svg id="map" viewBox="0 0 480 600" role="img" aria-label="Sketch map of Okinawa main island with the selected day's route"></svg>
@@ -235,16 +257,16 @@ footer{font-size:12px;color:var(--ink-soft);padding:0 0 40px}
   <div class="daypanel" id="panel" aria-live="polite"></div>
 </main>
 
-<section class="fl wrap" aria-labelledby="fl-h"><h2 id="fl-h">Flights: who is on which</h2><div class="flgrid"><div class="flc"><div class="d">Wed 10 Mar</div><b class="no">Scoot TR834</b><div class="rt">Singapore 01:10 → Okinawa 08:00</div><div class="who"><span>Wei Zhe</span><span>Amelia</span><span>Dad</span><span>Siew Kuan</span><span>Wilson</span><span>Zhiyan</span><span>Yikai</span><span>Wei An</span><span>Regina</span><span>Xuanting</span></div><div class="st ok">✅ Booked · 2 bookings: Wei Zhe booked his 3, Wei An booked the other 7</div></div><div class="flc"><div class="d">Wed 17 Mar</div><b class="no">JAL JL904</b><div class="rt">Okinawa 11:15 → Tokyo Haneda 13:30</div><div class="who"><span>Wei Zhe</span><span>Amelia</span><span>Dad</span><span>Siew Kuan</span><span>Wilson</span><span>Zhiyan</span><span>Yikai</span><span>Wei An</span><span>Regina</span><span>Xuanting</span></div><div class="st todo">🟠 To book (backup JL906 11:35)</div></div><div class="flc"><div class="d">Sat 20 Mar</div><b class="no">Flight TBC</b><div class="rt">Tokyo → Singapore</div><div class="who"><span>Siew Kuan</span><span>Wilson</span><span>Zhiyan</span><span>Yikai</span></div><div class="st todo">🟠 To book</div></div><div class="flc"><div class="d">Tue 23 Mar</div><b class="no">ZIPAIR ZG053</b><div class="rt">Tokyo Narita 16:35 → Singapore 23:10</div><div class="who"><span>Wei Zhe</span><span>Amelia</span><span>Dad</span><span>Wei An</span><span>Regina</span><span>Xuanting</span></div><div class="st ok">✅ Booked</div></div></div></section>
+<section class="band alt" aria-labelledby="fl-h"><div class="wrap"><h2 class="sec" id="fl-h">Flights</h2><p class="secsub">Who is on which flight. Booking references are kept off this page.</p><div class="flgrid"><div class="flc"><div class="d">Wed 10 Mar</div><b class="no">Scoot TR834</b><div class="rt">Singapore 01:10 → Okinawa 08:00</div><div class="who"><span>Wei Zhe</span><span>Amelia</span><span>Dad</span><span>Siew Kuan</span><span>Wilson</span><span>Zhiyan</span><span>Yikai</span><span>Wei An</span><span>Regina</span><span>Xuanting</span></div><div class="st ok">Booked · 2 bookings: Wei Zhe booked his 3, Wei An booked the other 7</div></div><div class="flc"><div class="d">Wed 17 Mar</div><b class="no">JAL JL904</b><div class="rt">Okinawa 11:15 → Tokyo Haneda 13:30</div><div class="who"><span>Wei Zhe</span><span>Amelia</span><span>Dad</span><span>Siew Kuan</span><span>Wilson</span><span>Zhiyan</span><span>Yikai</span><span>Wei An</span><span>Regina</span><span>Xuanting</span></div><div class="st todo">To book (backup JL906 11:35)</div></div><div class="flc"><div class="d">Sat 20 Mar</div><b class="no">Flight TBC</b><div class="rt">Tokyo → Singapore</div><div class="who"><span>Siew Kuan</span><span>Wilson</span><span>Zhiyan</span><span>Yikai</span></div><div class="st todo">To book</div></div><div class="flc"><div class="d">Tue 23 Mar</div><b class="no">ZIPAIR ZG053</b><div class="rt">Tokyo Narita 16:35 → Singapore 23:10</div><div class="who"><span>Wei Zhe</span><span>Amelia</span><span>Dad</span><span>Wei An</span><span>Regina</span><span>Xuanting</span></div><div class="st ok">Booked</div></div></div></div></div></section>
 
-<section class="stays wrap" aria-labelledby="stays-h">
-  <h2 id="stays-h">Where we're staying</h2>
+<section class="band" aria-labelledby="stays-h"><div class="wrap">
+  <h2 class="sec" id="stays-h">Where we're staying</h2><p class="secsub">Two bases: an apartment in Chatan for Okinawa, a hotel by Hamamatsucho Station for Tokyo.</p>
   <div class="staygrid">
     <article class="stay">
       <div class="when">Okinawa · Wed 10 – Wed 17 Mar · 7 nights</div>
       <h3>Aqua Palace Chatan by Coldio Premium</h3>
       <p class="addr">Kuwae 1-9-37, Chatan, Okinawa · <a href="tel:+815033620171">+81 50 3362 0171</a> · <a href="https://www.google.com/maps/search/?api=1&query=Aqua+Palace+Chatan+by+Coldio+Premium" target="_blank" rel="noopener">Map</a></p>
-      <a class="ph" href="https://www.booking.com/hotel/jp/coldio-aqua-palace-chatan.html" target="_blank" rel="noopener">📷 Room photos (Booking.com)</a>
+      <a class="ph" href="https://www.booking.com/hotel/jp/coldio-aqua-palace-chatan.html" target="_blank" rel="noopener">Room photos ↗</a>
       <dl><dt>Check-in</dt><dd>15:00 – 22:00 (early check-in declined)</dd><dt>Check-out</dt><dd>By 11:00</dd><dt>Getting there</dt><dd>About 25 min drive from Naha Airport</dd></dl>
       <div class="rooms">
         <b>Apartment 1 – Annex (whole apartment)</b><span>Siew Kuan, Wilson, Zhiyan, Yikai</span>
@@ -257,7 +279,7 @@ footer{font-size:12px;color:var(--ink-soft);padding:0 0 40px}
       <div class="when">Tokyo · Wed 17 – Tue 23 Mar · 6 nights</div>
       <h3>Hotel Mystays Premier Hamamatsucho</h3>
       <p class="addr">Hamamatsucho 1-8-5, Minato-ku, Tokyo · <a href="tel:+81334322726">+81 3-3432-2726</a> · <a href="https://www.google.com/maps/search/?api=1&query=Hotel+Mystays+Premier+Hamamatsucho" target="_blank" rel="noopener">Map</a></p>
-      <a class="ph" href="https://www.booking.com/hotel/jp/art-hotels-hamamatsucho.html" target="_blank" rel="noopener">📷 Room photos (Booking.com)</a>
+      <a class="ph" href="https://www.booking.com/hotel/jp/art-hotels-hamamatsucho.html" target="_blank" rel="noopener">Room photos ↗</a>
       <dl><dt>Check-in</dt><dd>From 15:00 (early from 13:00, ¥2,000/hour, ask first)</dd><dt>Check-out</dt><dd>By 11:00</dd><dt>Getting there</dt><dd>Monorail from Haneda to Hamamatsucho, about 20 min, then 5 min walk · Daimon Station also 5 min</dd></dl>
       <div class="rooms">
         <b>Renovated Deluxe – 2 double beds + extra bed · 17–23 Mar</b><span>Wei Zhe, Amelia, Dad</span>
@@ -270,15 +292,15 @@ footer{font-size:12px;color:var(--ink-soft);padding:0 0 40px}
 
   <div class="held">
     <h3>All bookings on hold right now</h3>
-    <p>Every stay currently booked on Booking.com, including the backups we will cancel. Nothing is charged until the free-cancellation date. Prices are Booking.com's SGD estimates; the card is charged in yen. Tap 📷 to see each property's room photos.</p>
+    <p>Every stay currently booked on Booking.com, including the backups we will cancel. Nothing is charged until the free-cancellation date. Prices are Booking.com's SGD estimates; the card is charged in yen. Use "Room photos" to see each property.</p>
     <h4>Okinawa · free cancellation until the date shown</h4>
-    <div class="tblwrap"><table><thead><tr><th></th><th>Property &amp; rooms</th><th>Booked for</th><th>Dates</th><th>Free cancel until</th><th>Price</th></tr></thead><tbody><tr><td><span class="tag keep">Staying</span></td><td><b>Aqua Palace Chatan by Coldio Premium</b><br>2 × Annex apartment<br><a class="ph" href="https://www.booking.com/hotel/jp/coldio-aqua-palace-chatan.html" target="_blank" rel="noopener">📷 Room photos</a></td><td>3 adults · 4 adults + 3 children</td><td class="d">10–17 Mar</td><td>8 Feb</td><td class="r">S$4,017</td></tr><tr><td><span class="tag back">Backup</span></td><td><b>Aqua Palace Chatan by Coldio Premium</b><br>2 × Premium Suite Condo<br><a class="ph" href="https://www.booking.com/hotel/jp/coldio-aqua-palace-chatan.html" target="_blank" rel="noopener">📷 Room photos</a></td><td>10 guests</td><td class="d">10–17 Mar</td><td>2 Mar</td><td class="r">≈ S$4,146</td></tr><tr><td><span class="tag back">Backup</span></td><td><b>The Hotel Chatan by Sunrest Resort</b><br>2 × Royal Suite Condo (upper floor)<br><a class="ph" href="https://www.booking.com/hotel/jp/bei-gu-hiruzu.html" target="_blank" rel="noopener">📷 Room photos</a></td><td>10 guests</td><td class="d">10–17 Mar</td><td>2 Mar</td><td class="r">≈ S$4,208</td></tr><tr><td><span class="tag back">Backup</span></td><td><b>Private Condo Chatan Jagaru by Coldio Premium</b><br>Premium Suite Condo + Premium Suite Condo 4-Bed<br><a class="ph" href="https://www.expedia.com.sg/h59911243.Hotel-Information" target="_blank" rel="noopener">📷 Room photos</a></td><td>10 guests</td><td class="d">10–17 Mar</td><td>2 Mar</td><td class="r">≈ S$3,330</td></tr><tr><td><span class="tag back">Backup</span></td><td><b>M´s Stay Okinawa</b><br>2 × Two-Bedroom Apartment (parking ¥1,000/stay)<br><a class="ph" href="https://www.booking.com/hotel/jp/s-stay.html" target="_blank" rel="noopener">📷 Room photos</a></td><td>10 guests</td><td class="d">10–17 Mar</td><td>2 Mar</td><td class="r">≈ S$4,787</td></tr></tbody></table></div>
-    <h4>Tokyo · Hotel Mystays Premier Hamamatsucho · free cancellation until 16 Feb <a class="ph" href="https://www.booking.com/hotel/jp/art-hotels-hamamatsucho.html" target="_blank" rel="noopener">📷 Room photos</a></h4>
+    <div class="tblwrap"><table><thead><tr><th></th><th>Property &amp; rooms</th><th>Booked for</th><th>Dates</th><th>Free cancel until</th><th>Price</th></tr></thead><tbody><tr><td><span class="tag keep">Staying</span></td><td><b>Aqua Palace Chatan by Coldio Premium</b><br>2 × Annex apartment<br><a class="ph" href="https://www.booking.com/hotel/jp/coldio-aqua-palace-chatan.html" target="_blank" rel="noopener">Room photos ↗</a></td><td>3 adults · 4 adults + 3 children</td><td class="d">10–17 Mar</td><td>8 Feb</td><td class="r">S$4,017</td></tr><tr><td><span class="tag back">Backup</span></td><td><b>Aqua Palace Chatan by Coldio Premium</b><br>2 × Premium Suite Condo<br><a class="ph" href="https://www.booking.com/hotel/jp/coldio-aqua-palace-chatan.html" target="_blank" rel="noopener">Room photos ↗</a></td><td>10 guests</td><td class="d">10–17 Mar</td><td>2 Mar</td><td class="r">≈ S$4,146</td></tr><tr><td><span class="tag back">Backup</span></td><td><b>The Hotel Chatan by Sunrest Resort</b><br>2 × Royal Suite Condo (upper floor)<br><a class="ph" href="https://www.booking.com/hotel/jp/bei-gu-hiruzu.html" target="_blank" rel="noopener">Room photos ↗</a></td><td>10 guests</td><td class="d">10–17 Mar</td><td>2 Mar</td><td class="r">≈ S$4,208</td></tr><tr><td><span class="tag back">Backup</span></td><td><b>Private Condo Chatan Jagaru by Coldio Premium</b><br>Premium Suite Condo + Premium Suite Condo 4-Bed<br><a class="ph" href="https://www.expedia.com.sg/h59911243.Hotel-Information" target="_blank" rel="noopener">Room photos ↗</a></td><td>10 guests</td><td class="d">10–17 Mar</td><td>2 Mar</td><td class="r">≈ S$3,330</td></tr><tr><td><span class="tag back">Backup</span></td><td><b>M´s Stay Okinawa</b><br>2 × Two-Bedroom Apartment (parking ¥1,000/stay)<br><a class="ph" href="https://www.booking.com/hotel/jp/s-stay.html" target="_blank" rel="noopener">Room photos ↗</a></td><td>10 guests</td><td class="d">10–17 Mar</td><td>2 Mar</td><td class="r">≈ S$4,787</td></tr></tbody></table></div>
+    <h4>Tokyo · Hotel Mystays Premier Hamamatsucho · free cancellation until 16 Feb <a class="ph" href="https://www.booking.com/hotel/jp/art-hotels-hamamatsucho.html" target="_blank" rel="noopener">Room photos ↗</a></h4>
     <div class="tblwrap"><table><thead><tr><th></th><th>#</th><th>For</th><th>Room</th><th>Dates</th><th>Booked as</th><th>Price</th></tr></thead><tbody><tr><td><span class="tag keep">Staying</span></td><td>#1</td><td>Wei Zhe, Amelia, Dad + Wei An, Regina, Xuanting</td><td>Renovated Deluxe (2 double beds) + Comfort King with sofa bed</td><td class="d">17–23 Mar</td><td>3 adults · 2 adults + 1 child (3)</td><td class="r">≈ S$4,583</td></tr><tr><td><span class="tag back">Backup</span></td><td>#2</td><td>Wei Zhe, Amelia, Dad + Wei An, Regina, Xuanting</td><td>Renovated Deluxe + Comfort King</td><td class="d">17–23 Mar</td><td>3 adults + 1 child (3) · 2 adults</td><td class="r">≈ S$4,716</td></tr><tr><td><span class="tag back">Backup</span></td><td>#3</td><td>Wei Zhe, Amelia, Dad</td><td>Renovated Deluxe (2 double beds)</td><td class="d">17–23 Mar</td><td>3 adults</td><td class="r">≈ S$2,690</td></tr><tr><td><span class="tag back">Backup</span></td><td>#4</td><td>Wei Zhe, Amelia, Dad</td><td>Renovated Deluxe (2 double beds)</td><td class="d">17–23 Mar</td><td>3 adults + 1 child (4)</td><td class="r">≈ S$2,690</td></tr><tr><td><span class="tag keep">Staying</span></td><td>#5</td><td>Siew Kuan, Wilson, Zhiyan, Yikai</td><td>Renovated Deluxe (2 double beds)</td><td class="d">17–20 Mar</td><td>2 adults + 2 children (4, 9)</td><td class="r">≈ S$1,062</td></tr><tr><td><span class="tag back">Backup</span></td><td>#6</td><td>Siew Kuan, Wilson, Zhiyan, Yikai</td><td>Renovated Deluxe (2 double beds)</td><td class="d">17–21 Mar</td><td>2 adults + 2 children (4, 9)</td><td class="r">≈ S$1,578</td></tr><tr><td><span class="tag back">Backup</span></td><td>#7</td><td>Siew Kuan, Wilson, Zhiyan, Yikai</td><td>Comfort King with sofa bed</td><td class="d">17–20 Mar</td><td>2 adults + 1 child (9)</td><td class="r">≈ S$804</td></tr><tr><td><span class="tag back">Backup</span></td><td>#8</td><td>Siew Kuan, Wilson, Zhiyan, Yikai</td><td>Comfort King with sofa bed</td><td class="d">17–21 Mar</td><td>2 adults + 1 child (9)</td><td class="r">≈ S$1,227</td></tr><tr><td><span class="tag back">Backup</span></td><td>#9</td><td>Wei An, Regina, Xuanting</td><td>Comfort King with sofa bed</td><td class="d">17–23 Mar</td><td>2 adults + 1 child (4)</td><td class="r">≈ S$1,893</td></tr></tbody></table></div>
   </div>
-</section>
+</div></section>
 
-<section class="more wrap">
+<section class="band alt" id="notes"><div class="wrap more-wrap"><h2 class="sec">Notes</h2><p class="secsub">Things to know, and what to book ahead.</p><div class="more">
   <div>
     <h4>Good to know</h4>
     <ul>
@@ -304,8 +326,8 @@ footer{font-size:12px;color:var(--ink-soft);padding:0 0 40px}
     <h4>After Okinawa: Tokyo</h4>
     <p>17–23 Mar at Hotel Mystays Premier Hamamatsucho. Pick Day 8–14 in the day tabs above for each day, with the route on a Tokyo map, and <a href="#fl-h">Flights</a> for who flies when.</p>
   </div>
-</section>
-<footer class="wrap">Map is a hand-drawn sketch, roughly to scale. Times are a guide; drop anything that isn't a must-go if the kids or Dad need a rest.</footer>
+</div></div></section>
+<footer><div class="wrap"><span>Tan Family · Japan 2027</span><span>Maps are sketches, roughly to scale. Times are a guide; drop anything that isn't a must-go if the kids or Dad need a rest.</span></div></footer>
 
 <script>
 (function(){
@@ -517,9 +539,9 @@ show(location.hash.slice(1)||"day-1");
 // countdown
 const dep=new Date("2027-03-10T01:10:00+08:00");
 function tick(){const ms=dep-new Date();const cd=document.getElementById("cd"),l=document.getElementById("cdl");
-  if(ms>0){cd.textContent=Math.ceil(ms/86400000);l.textContent="days until we fly from Changi";}
-  else if(ms>-14*86400000){cd.textContent="Now";l.textContent="We're on the trip!";}
-  else{cd.textContent="✓";l.textContent="Trip done. What a week.";}}
+  if(ms>0){cd.textContent=Math.ceil(ms/86400000);l.textContent="days to go";}
+  else if(ms>-14*86400000){cd.textContent="Now";l.textContent="on the trip";}
+  else{cd.textContent="✓";l.textContent="trip done";}}
 tick();setInterval(tick,60000);
 })();
 </script>
