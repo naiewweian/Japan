@@ -92,6 +92,11 @@ nav.days{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdr
 #tab-tokyo{margin-left:14px}
 #tab-week[aria-selected="true"],#tab-tokyo[aria-selected="true"]{background:var(--shuri);border-color:var(--shuri);border-style:solid;color:#fff}
 
+.tabbar{display:flex;align-items:center;gap:8px}
+.tabbar .tabs{flex:1 1 auto;scroll-behavior:smooth}
+.tscroll{flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
+.tscroll:hover{border-color:var(--ink);background:var(--surface)}
+.tscroll:disabled{opacity:.3;cursor:default}
 /* planner grid */
 main.planner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;padding-top:28px;padding-bottom:56px}
 @media (max-width:900px){main.planner{grid-template-columns:1fr}}
@@ -245,7 +250,7 @@ footer .wrap{padding-top:24px;padding-bottom:28px;display:flex;flex-wrap:wrap;ju
 </div></div>
 
 <nav class="days" id="plan" aria-label="Choose a day">
-  <div class="wrap"><div class="tabs" role="tablist" id="tabs"></div></div>
+  <div class="wrap tabbar"><button class="tscroll" id="tl" type="button" aria-label="Scroll days left">‹</button><div class="tabs" role="tablist" id="tabs"></div><button class="tscroll" id="tr" type="button" aria-label="Scroll days right">›</button></div>
 </nav>
 
 <main class="wrap planner">
@@ -265,7 +270,7 @@ footer .wrap{padding-top:24px;padding-bottom:28px;display:flex;flex-wrap:wrap;ju
 <section class="band alt" aria-labelledby="fl-h"><div class="wrap"><h2 class="sec" id="fl-h">Flights</h2><p class="secsub">Who is on which flight. Booking references are kept off this page.</p><div class="flgrid"><div class="flc"><div class="d">Wed 10 Mar</div><b class="no">Scoot TR834</b><div class="rt">Singapore 01:10 → Okinawa 08:00</div><div class="who"><span>Wei Zhe</span><span>Amelia</span><span>Dad</span><span>Siew Kuan</span><span>Wilson</span><span>Zhiyan</span><span>Yikai</span><span>Wei An</span><span>Regina</span><span>Xuanting</span></div><div class="st ok">Booked · 2 bookings: Wei Zhe booked his 3, Wei An booked the other 7</div></div><div class="flc"><div class="d">Wed 17 Mar</div><b class="no">JAL JL904</b><div class="rt">Okinawa 11:15 → Tokyo Haneda 13:30</div><div class="who"><span>Wei Zhe</span><span>Amelia</span><span>Dad</span><span>Siew Kuan</span><span>Wilson</span><span>Zhiyan</span><span>Yikai</span><span>Wei An</span><span>Regina</span><span>Xuanting</span></div><div class="st todo">To book (backup JL906 11:35)</div></div><div class="flc"><div class="d">Sat 20 Mar</div><b class="no">Flight TBC</b><div class="rt">Tokyo → Singapore</div><div class="who"><span>Siew Kuan</span><span>Wilson</span><span>Zhiyan</span><span>Yikai</span></div><div class="st todo">To book</div></div><div class="flc"><div class="d">Tue 23 Mar</div><b class="no">ZIPAIR ZG053</b><div class="rt">Tokyo Narita 16:35 → Singapore 23:10</div><div class="who"><span>Wei Zhe</span><span>Amelia</span><span>Dad</span><span>Wei An</span><span>Regina</span><span>Xuanting</span></div><div class="st ok">Booked</div></div></div></div></div></section>
 
 <section class="band" aria-labelledby="stays-h"><div class="wrap">
-  <h2 class="sec" id="stays-h">Where we're staying</h2><div class="sechead"><p class="secsub">Two bases: an apartment in Chatan for Okinawa, a hotel by Hamamatsucho Station for Tokyo.</p><a class="go bk" href="https://secure.booking.com/mytrips.html" target="_blank" rel="noopener">Open our bookings on Booking.com ↗</a></div>
+  <h2 class="sec" id="stays-h">Where we're staying</h2><div class="sechead"><p class="secsub">Two bases: an apartment in Chatan for Okinawa, a hotel by Hamamatsucho Station for Tokyo.</p></div>
   <div class="staygrid">
     <article class="stay">
       <div class="when">Okinawa · Wed 10 – Wed 17 Mar · 7 nights</div>
@@ -296,8 +301,8 @@ footer .wrap{padding-top:24px;padding-bottom:28px;display:flex;flex-wrap:wrap;ju
   </div>
 
   <div class="held">
-    <div class="sechead"><h3>All bookings on hold right now</h3><a class="ph" href="https://secure.booking.com/mytrips.html" target="_blank" rel="noopener">Manage on Booking.com ↗</a></div>
-    <p>Every stay currently booked on Booking.com, including the backups we will cancel. Nothing is charged until the free-cancellation date. Prices are Booking.com's SGD estimates; the card is charged in yen. Sign in to Booking.com (Wei An's account) to see confirmations or cancel. Use "Room photos" to see each property.</p>
+    <div class="sechead"><h3>All bookings on hold right now</h3></div>
+    <p>Every stay currently booked on Booking.com, including the backups we will cancel. Nothing is charged until the free-cancellation date. Prices are Booking.com's SGD estimates; the card is charged in yen. Use "Room photos" to see each property.</p>
     <h4>Okinawa · free cancellation until the date shown</h4>
     <div class="tblwrap"><table><thead><tr><th></th><th>Property &amp; rooms</th><th>Booked for</th><th>Dates</th><th>Free cancel until</th><th>Price</th></tr></thead><tbody><tr><td><span class="tag keep">Staying</span></td><td><b>Aqua Palace Chatan by Coldio Premium</b><br>2 × Annex apartment<br><a class="ph" href="https://www.booking.com/hotel/jp/coldio-aqua-palace-chatan.html" target="_blank" rel="noopener">Room photos ↗</a></td><td>3 adults · 4 adults + 3 children</td><td class="d">10–17 Mar</td><td>8 Feb</td><td class="r">S$4,017</td></tr><tr><td><span class="tag back">Backup</span></td><td><b>Aqua Palace Chatan by Coldio Premium</b><br>2 × Premium Suite Condo<br><a class="ph" href="https://www.booking.com/hotel/jp/coldio-aqua-palace-chatan.html" target="_blank" rel="noopener">Room photos ↗</a></td><td>10 guests</td><td class="d">10–17 Mar</td><td>2 Mar</td><td class="r">≈ S$4,146</td></tr><tr><td><span class="tag back">Backup</span></td><td><b>The Hotel Chatan by Sunrest Resort</b><br>2 × Royal Suite Condo (upper floor)<br><a class="ph" href="https://www.booking.com/hotel/jp/bei-gu-hiruzu.html" target="_blank" rel="noopener">Room photos ↗</a></td><td>10 guests</td><td class="d">10–17 Mar</td><td>2 Mar</td><td class="r">≈ S$4,208</td></tr><tr><td><span class="tag back">Backup</span></td><td><b>Private Condo Chatan Jagaru by Coldio Premium</b><br>Premium Suite Condo + Premium Suite Condo 4-Bed<br><a class="ph" href="https://www.expedia.com.sg/h59911243.Hotel-Information" target="_blank" rel="noopener">Room photos ↗</a></td><td>10 guests</td><td class="d">10–17 Mar</td><td>2 Mar</td><td class="r">≈ S$3,330</td></tr><tr><td><span class="tag back">Backup</span></td><td><b>M´s Stay Okinawa</b><br>2 × Two-Bedroom Apartment (parking ¥1,000/stay)<br><a class="ph" href="https://www.booking.com/hotel/jp/s-stay.html" target="_blank" rel="noopener">Room photos ↗</a></td><td>10 guests</td><td class="d">10–17 Mar</td><td>2 Mar</td><td class="r">≈ S$4,787</td></tr></tbody></table></div>
     <h4>Tokyo · Hotel Mystays Premier Hamamatsucho · free cancellation until 16 Feb <a class="ph" href="https://www.booking.com/hotel/jp/art-hotels-hamamatsucho.html" target="_blank" rel="noopener">Room photos ↗</a></h4>
@@ -540,6 +545,14 @@ function show(id){const d=DAYS.find(x=>"day-"+x.n===id);const cur=d?id:(id==="to
 function go(id){if(location.hash!=="#"+id){location.hash=id;}else show(id);}
 window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
 show(location.hash.slice(1)||"day-1");
+
+// tab scroll buttons
+{const tl=document.getElementById("tl"),tr=document.getElementById("tr");
+ const upd=()=>{tl.disabled=tabs.scrollLeft<=2;tr.disabled=tabs.scrollLeft+tabs.clientWidth>=tabs.scrollWidth-2;};
+ tl.addEventListener("click",()=>{tabs.scrollBy({left:-tabs.clientWidth*0.7,behavior:reduce?"auto":"smooth"});});
+ tr.addEventListener("click",()=>{tabs.scrollBy({left:tabs.clientWidth*0.7,behavior:reduce?"auto":"smooth"});});
+ tabs.addEventListener("scroll",upd,{passive:true});window.addEventListener("resize",upd);setTimeout(upd,50);
+ tabs.addEventListener("wheel",e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&tabs.scrollWidth>tabs.clientWidth){tabs.scrollLeft+=e.deltaY;e.preventDefault();}},{passive:false});}
 
 // countdown
 const dep=new Date("2027-03-10T01:10:00+08:00");
