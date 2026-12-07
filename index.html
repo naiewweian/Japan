@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tan Family Okinawa 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Ryukyu sea-glass world: deep indigo ink on misty paper, Shuri vermilion for routes,
+     category colours match the family spreadsheet (yellow must-go, light blue consider, light red food, green playground).
+     Layout: hand-drawn island map on the left, the day's stops on the right; stacks on phones. */
+  --paper:#EAF2EF;
+  --paper-2:#F7FAF8;
+  --ink:#122338;
+  --ink-soft:#4A5B6E;
+  --sea:#BFDCE0;
+  --sea-deep:#2A6F86;
+  --land:#F4E6C6;
+  --shuri:#C8412B;
+  --must:#F2C94C;
+  --consider:#9DD1EC;
+  --food:#F4ADA5;
+  --play:#A8D3AE;
+  --line:#C9D6D2;
+  --display:"Dela Gothic One","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--shuri);outline-offset:2px;border-radius:6px}
+
+/* hero */
+header.hero{padding:36px 0 18px}
+.kicker{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--sea-deep)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(40px,7.2vw,88px);line-height:.98;margin:10px 0 14px;text-wrap:balance;letter-spacing:-.01em}
+h1 .red{color:var(--shuri)}
+.hero-row{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:flex-end;justify-content:space-between}
+.lede{max-width:58ch;color:var(--ink-soft);margin:0}
+.count{display:flex;gap:10px;align-items:baseline;background:var(--ink);color:var(--paper-2);padding:12px 18px;border-radius:14px}
+.count b{font-family:var(--display);font-weight:400;font-size:40px;line-height:1;font-variant-numeric:tabular-nums}
+.count span{font-size:13px;opacity:.85;max-width:16ch;line-height:1.3}
+.crew{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.crew li{background:var(--paper-2);border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 4px;font-size:14px;display:flex;gap:8px;align-items:center}
+.crew li i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--paper-2);background:var(--sea-deep)}
+.crew li.k i{background:var(--shuri)}
+.crew li small{color:var(--ink-soft)}
+
+/* timeline strip */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 8px}
+.strip div{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.strip b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--sea-deep)}
+@media (max-width:760px){.strip{grid-template-columns:repeat(2,1fr)}}
+
+/* tabs */
+nav.days{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(6px);padding:12px 0;margin-top:14px;border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:12px;padding:7px 12px;font-family:var(--body);font-size:14px;cursor:pointer;text-align:left;line-height:1.2}
+.tab b{display:block;font-family:var(--display);font-weight:400;font-size:18px}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--paper-2)}
+.tab:hover{border-color:var(--shuri)}
+
+/* main grid */
+main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;padding:22px 0 40px}
+@media (max-width:900px){main{grid-template-columns:1fr}}
+.mapcard{background:var(--sea);border-radius:22px;position:relative;overflow:hidden;align-self:start;position:sticky;top:86px}
+@media (max-width:900px){.mapcard{position:relative;top:0}}
+.mapcard svg{display:block;width:100%;height:auto}
+.legend{position:absolute;left:14px;bottom:12px;display:flex;flex-wrap:wrap;gap:6px;max-width:70%}
+.legend span{font-size:11px;background:var(--paper-2);border-radius:999px;padding:2px 8px;display:flex;gap:5px;align-items:center}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block;border:1.5px solid var(--ink)}
+.compass{position:absolute;right:16px;top:14px;font-family:var(--display);font-size:13px;color:var(--sea-deep);text-align:center;line-height:1}
+
+.daypanel h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,3.6vw,42px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+.daypanel .date{font-weight:700;color:var(--shuri);letter-spacing:.06em;text-transform:uppercase;font-size:13px}
+.daypanel p.blurb{color:var(--ink-soft);margin:6px 0 14px;max-width:60ch}
+.go{display:inline-flex;gap:8px;align-items:center;background:var(--shuri);color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:12px;font-size:15px}
+.go:hover{filter:brightness(1.08)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.actions small{color:var(--ink-soft)}
+
+ol.stops{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.stop{display:grid;grid-template-columns:58px 30px 1fr;gap:10px;align-items:start;background:var(--paper-2);border:1px solid var(--line);border-left:6px solid var(--line);border-radius:12px;padding:10px 12px;transition:transform .15s ease, box-shadow .15s ease}
+.stop:hover,.stop.hl{transform:translateX(3px);box-shadow:0 4px 14px rgba(18,35,56,.10)}
+.stop .t{font-variant-numeric:tabular-nums;font-weight:700;font-size:14px;padding-top:3px}
+.stop .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--paper-2);font-size:12px;font-weight:700;margin-top:1px}
+.stop .n.none{background:transparent;color:var(--ink-soft);border:1.5px dashed var(--ink-soft)}
+.stop h3{margin:0;font-size:16px;line-height:1.3}
+.stop h3 a{text-decoration:none;border-bottom:1px dotted var(--ink-soft)}
+.stop h3 a:hover{color:var(--shuri);border-color:var(--shuri)}
+.stop p{margin:2px 0 0;font-size:14px;color:var(--ink-soft)}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:1px 7px;border-radius:999px;margin-left:6px;vertical-align:2px;color:var(--ink)}
+.must{border-left-color:var(--must)} .must .tag{background:var(--must)}
+.consider{border-left-color:var(--consider)} .consider .tag{background:var(--consider)}
+.food{border-left-color:var(--food)} .food .tag{background:var(--food)}
+.play{border-left-color:var(--play)} .play .tag{background:var(--play)}
+.opt{border-left-color:#D9DEE4} .opt .tag{background:#E3E7EC}
+.hotel{border-left-color:var(--ink)} .hotel .tag{background:var(--ink);color:var(--paper-2)}
+
+/* week overview */
+.week{display:grid;gap:8px}
+.week button{all:unset;cursor:pointer;display:grid;grid-template-columns:90px 1fr;gap:12px;background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.week button:hover{border-color:var(--shuri)}
+.week button:focus-visible{outline:3px solid var(--shuri)}
+.week .d{font-family:var(--display);font-size:18px;color:var(--shuri)}
+.week .d small{display:block;font-family:var(--body);font-size:12px;color:var(--ink-soft)}
+.week .m{font-size:14px}
+.week .m b{display:block;font-size:15px}
+
+section.more{border-top:1px solid var(--line);padding:30px 0 50px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media (max-width:900px){section.more{grid-template-columns:1fr}}
+section.more h4{font-family:var(--display);font-weight:400;font-size:20px;margin:0 0 8px}
+section.more p,section.more li{font-size:14px;color:var(--ink-soft)}
+section.more ul{padding-left:18px;margin:0}
+footer{font-size:12px;color:var(--ink-soft);padding:0 0 40px}
+
+/* map drawing */
+.route{fill:none;stroke:var(--shuri);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.route.faint{stroke-width:2;opacity:.35}
+.pin circle{stroke:var(--ink);stroke-width:1.6}
+.pin text{font-family:var(--body);font-weight:700;font-size:10px;text-anchor:middle;dominant-baseline:central;fill:var(--ink);pointer-events:none}
+.pin.hl circle{stroke:var(--shuri);stroke-width:3}
+.pin{cursor:pointer}
+.place-label{font-family:var(--body);font-size:9.5px;fill:var(--ink-soft);letter-spacing:.06em;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.stop{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero wrap">
+  <div class="kicker">Tan family trip · 10–23 March 2027</div>
+  <h1>Okinawa, <span class="red">all ten</span> of us.</h1>
+  <div class="hero-row">
+    <p class="lede">Seven days on the island from our base at Aqua Palace in Chatan, with the big sights on weekdays to dodge the crowds, then on to Tokyo. Pick a day to see the route drawn on the map, tap any stop to open it in Google Maps, or use the red button to navigate the whole day.</p>
+    <div class="count" aria-live="polite"><b id="cd">–</b><span id="cdl">days until we fly from Changi</span></div>
+  </div>
+  <ul class="crew" aria-label="Who is coming">
+    <li><i>WZ</i>Wei Zhe</li><li><i>AM</i>Amelia <small>SIL</small></li><li><i>DA</i>Dad <small>70</small></li>
+    <li><i>SK</i>Siew Kuan</li><li><i>WI</i>Wilson <small>BIL</small></li><li class="k"><i>ZY</i>Zhiyan <small>4</small></li><li class="k"><i>YK</i>Yikai <small>10</small></li>
+    <li><i>WA</i>Wei An</li><li><i>RE</i>Regina</li><li class="k"><i>XT</i>Xuanting <small>3</small></li>
+  </ul>
+  <div class="strip">
+    <div><b>Wed 10 Mar</b>Scoot TR834 · SIN 01:10 → OKA</div>
+    <div><b>10–17 Mar</b>Okinawa · 2 cars · Aqua Palace</div>
+    <div><b>Wed 17 Mar</b>JAL JL904 · OKA 11:15 → HND 13:30</div>
+    <div><b>Tue 23 Mar</b>ZIPAIR ZG053 · NRT 16:35 → SIN 23:10</div>
+  </div>
+</header>
+
+<nav class="days" aria-label="Choose a day">
+  <div class="wrap"><div class="tabs" role="tablist" id="tabs"></div></div>
+</nav>
+
+<main class="wrap">
+  <div class="mapcard">
+    <div class="compass" aria-hidden="true">N<br>↑</div>
+    <svg id="map" viewBox="0 0 480 600" role="img" aria-label="Sketch map of Okinawa main island with the selected day's route"></svg>
+    <div class="legend" aria-hidden="true">
+      <span><i style="background:var(--must)"></i>Must-go</span>
+      <span><i style="background:var(--consider)"></i>To consider</span>
+      <span><i style="background:var(--food)"></i>Food</span>
+      <span><i style="background:var(--play)"></i>Playground</span>
+    </div>
+  </div>
+  <div class="daypanel" id="panel" aria-live="polite"></div>
+</main>
+
+<section class="more wrap">
+  <div>
+    <h4>Good to know</h4>
+    <ul>
+      <li>Back at Aqua Palace by 21:00 every night.</li>
+      <li>March weather: about 20–23°C by day, 15–17°C at night, often windy. Sea is too cold to swim; the hotel pool is heated.</li>
+      <li>Xuanting and Zhiyan go free at most places under 4–6; Yikai pays the child rate.</li>
+      <li>Dad can skip the cave stairs at Okinawa World and Busena's observatory.</li>
+    </ul>
+  </div>
+  <div>
+    <h4>Book ahead</h4>
+    <ul>
+      <li>Shurijo main hall timed ticket for Tue 16 Mar: opens 2 months before (about 16 Jan).</li>
+      <li>Ocean Boo! shabu, Bisen sushi, Ocean BOO! Naha: reserve for 10.</li>
+      <li>Southeast Botanical Gardens night lights: e-ticket online.</li>
+      <li>Motobu Genki Village dolphins, if we go: book a slot.</li>
+      <li>Tokyo Disneyland tickets for Thu 18 Mar: on sale about 18 Jan, 13:00 SGT. Xuanting is free.</li>
+      <li>Tokyo Skytree sunset slot and Mo-Mo-Paradise lunch for Fri 19 Mar.</li>
+      <li>Tokyo hotel: cancel the extra MyStays bookings by 16 Feb.</li>
+    </ul>
+  </div>
+  <div>
+    <h4>After Okinawa: Tokyo</h4>
+    <p>Every day starts with a quick breakfast to go from a konbini or bakery.</p>
+    <p>17–23 Mar at Hotel Mystays Premier Hamamatsucho, a 5-min walk from Hamamatsucho and Daimon stations. Siew Kuan's family flies home on 20 Mar; everyone else on 23 Mar.</p>
+    <p><b>Wed 17 · Arrive &amp; Tokyo Tower.</b> Monorail from Haneda straight to Hamamatsucho (about 20 min), check in at 3pm, then walk to Zojo-ji and up Tokyo Tower for sunset. Dinner near the hotel.</p>
+    <p><b>Thu 18 · Tokyo Disneyland.</b> JR to Tokyo Station, then the Keiyo Line to Maihama (about 40 min). Fantasyland at opening (Pooh, Peter Pan, Dumbo), Toontown after lunch, the day parade, then the Electrical Parade and the brand-new castle projection that starts that very night.</p>
+    <p><b>Fri 19 · Ueno, Asakusa &amp; Skytree.</b> Direct train to Ueno for a quiet morning walk round the park and Shinobazu Pond, then Ueno Zoo when it opens at 9:30 (no pandas any more). Ginza Line to Asakusa for sukiyaki at Mo-Mo-Paradise, Senso-ji and Nakamise with melon pan, Suzukien matcha gelato, a walk along the Sumida, the aquarium, and the Skytree at sunset. The Asakusa Line runs straight back to the hotel.</p>
+    <p>More Tokyo days to follow.</p>
+  </div>
+</section>
+<footer class="wrap">Map is a hand-drawn sketch, roughly to scale. Times are a guide; drop anything that isn't a must-go if the kids or Dad need a rest.</footer>
+
+<script>
+(function(){
+const DAYS=[
+ {n:1,dow:"Wed",date:"10 Mar",title:"Touchdown in Naha",blurb:"Red-eye in, so an easy first day: the shrine by the sea, a fish lunch at Makishi Market, check in at 3pm, sunset at Araha.",stops:[
+  {t:"08:00",k:"stop",name:"Land at Naha Airport",lat:26.2001,lng:127.6466,note:"Breakfast to go in arrivals (pork tamago onigiri / Lawson), then the shuttle to pick up both cars at 09:30",pid:"ChIJjSyLjsRp5TQRkP5WN6rOTFA"},
+  {t:"10:30",k:"must",name:"Naminoue Shrine",lat:26.2207,lng:127.6711,note:"Cliff-top shrine and town beach, about 45 min",pid:"ChIJdT8KUYVp5TQRrCRV4eFRanc"},
+  {t:"12:00",k:"food",name:"Makishi Public Market",lat:26.2146,lng:127.6883,note:"Pick fish downstairs, cooked upstairs (~¥500) · Kokusai St after",pid:"ChIJy1Zdsr9p5TQR2ET-2o69ZKg"},
+  {t:"14:15",k:"play",name:"Urasoe Dai Park",lat:26.2501,lng:127.7287,note:"Giant roller slide, if time · rainy? DMM Kariyushi Aquarium instead",pid:"ChIJzwFiZYBs5TQRfOoeh9o5BOY",off:true},
+  {t:"14:30",k:"food",name:"Flap Coffee, Futenma",lat:26.2891,lng:127.7777,note:"Coffee and cinnamon roll before check-in",pid:"ChIJdyJprJUT5TQRYfOor1GAtsw"},
+  {t:"15:00",k:"hotel",name:"Aqua Palace Chatan",lat:26.3202,lng:127.7611,note:"Check in, drop bags, then straight back out · stroll American Village till sunset",pid:"ChIJ3zDRMvMT5TQRKgcKbAhga8c"},
+  {t:"17:30",k:"stop",name:"Araha Beach",lat:26.3042,lng:127.7590,note:"Sunset, dinner, pirate-ship playground",pid:"ChIJHX52eCIT5TQRsh2qfP7jcxI"},
+  {t:"19:30",k:"opt",name:"Supermarket run",note:"Breakfast and snacks for the week"}]},
+ {n:2,dow:"Thu",date:"11 Mar",title:"Whale sharks and Kouri blue",blurb:"The big drive north on a quiet weekday. Churaumi at opening, soba for lunch, the fukugi tree lane and the bridge to Kouri.",stops:[
+  {t:"07:30",k:"food",name:"FamilyMart Chatan Mihama 3-chome",lat:26.3248,lng:127.755,note:"Breakfast to go · eat in the car heading north",pid:"ChIJrYpNGwgT5TQRPTvlaXdknbM"},
+  {t:"09:30",k:"must",name:"Okinawa Churaumi Aquarium",lat:26.6943,lng:127.8780,note:"Main whale-shark tank first, before tour buses · Xuanting & Zhiyan free",pid:"ChIJPZ5hUjH65DQR_p_dD3CmCOo"},
+  {t:"11:30",k:"play",name:"Kid's Adventure Land",lat:26.6932,lng:127.8788,note:"Climbing nets right outside the aquarium",pid:"ChIJ_3mJ4TP65DQRnrRYMHrWBX8",off:true},
+  {t:"12:00",k:"food",name:"Kishimoto Shokudo",lat:26.6603,lng:127.8959,note:"Okinawa soba · cash only · expect a queue",pid:"ChIJfYYxtF755DQRMQpk94q0UxY"},
+  {t:"13:15",k:"consider",name:"Motobu Genki Village",lat:26.6772,lng:127.8866,note:"Dolphin encounter from the poolside, book ahead",pid:"ChIJk9JovdD75DQRFZxHbZHs3OY"},
+  {t:"14:45",k:"stop",name:"Bise Fukugi tree lane",lat:26.7072,lng:127.8816,note:"Flat, shady, stroller-friendly"},
+  {t:"15:15",k:"food",name:"The Sinmay",lat:26.6779,lng:127.9715,note:"Brown-sugar latte (till 16:30)",pid:"ChIJZyTTIT_55DQRoQD1hO7rxy4"},
+  {t:"15:45",k:"stop",name:"Heart Rock, Kouri Island",lat:26.7139,lng:128.0148,note:"Steep path to the beach, take it slowly",pid:"ChIJf3Y9SjJY5DQRIZUnKV_U1Hg"},
+  {t:"18:30",k:"food",name:"Burger Shop H&S",lat:26.4500,lng:127.8045,note:"Dinner on the way home (closes 20:30)",pid:"ChIJ-661NCwF5TQRxcxbLA709CU"}]},
+ {n:3,dow:"Fri",date:"12 Mar",title:"Birds, pineapples, sunset at Manzamo",blurb:"Three must-gos in Nago on a weekday, then down the Onna coast: beni-imo tarts, the cliff at sunset, agu shabu-shabu next door.",stops:[
+  {t:"08:00",k:"food",name:"Maybe Bakery, Chatan",lat:26.3062,lng:127.7608,note:"Breakfast to go · pastries and bagels",pid:"ChIJbQCGLBkT5TQRI31B5YCZxGk"},
+  {t:"09:45",k:"must",name:"Neo Park Okinawa",lat:26.6107,lng:127.9915,note:"Walk-through aviary, petting area, little train · leave hotel 08:30",pid:"ChIJo8BkleNV5DQRa3WYOHIL35g"},
+  {t:"12:15",k:"must",name:"Nago Pineapple Park",lat:26.6165,lng:127.9696,note:"Self-driving pineapple carts · soba lunch at Ufuya nearby",pid:"ChIJpRkTRFL_5DQRaoYquVrISOQ"},
+  {t:"14:30",k:"must",name:"Busena Marine Park",lat:26.5385,lng:127.9349,note:"Glass-bottom boat · observatory has 50 spiral steps",pid:"ChIJcTekltIB5TQRZBundTA3oqs"},
+  {t:"16:15",k:"stop",name:"Okashi Goten Onna",lat:26.5065,lng:127.8786,note:"Fresh beni-imo tarts",pid:"ChIJ5QenkukD5TQRVhuucaxbNME"},
+  {t:"17:30",k:"stop",name:"Cape Manzamo at sunset",lat:26.5052,lng:127.8505,note:"Sunset about 18:40 · open till 20:00 · ¥100",pid:"ChIJ-adBh3gD5TQRGFnnzG897N8"},
+  {t:"17:45",k:"play",name:"Onna Village playground",lat:26.4995,lng:127.8571,note:"Small slide for toddlers",pid:"ChIJM3wuqIYD5TQRh8pKaxM9CPM",off:true},
+  {t:"18:45",k:"food",name:"Ocean Boo! Onna Manza",lat:26.4836,lng:127.8463,note:"Agu pork shabu-shabu · book for 10",pid:"ChIJpULaKVAF5TQRkuKiwV8YLds"}]},
+ {n:4,dow:"Sat",date:"13 Mar",title:"Buffalo carts and the sea road",blurb:"Weekend, so outdoor and scenic: a lake boat at Bios Hill when it opens, tonkatsu, then the causeway to the islands and salt ice cream.",stops:[
+  {t:"07:45",k:"food",name:"Pork Tamago Onigiri Honten",lat:26.3158,lng:127.7537,note:"Breakfast to go · spam-and-egg onigiri, made fresh",pid:"ChIJMyrT2Q8T5TQRJgpRbfVw6G8"},
+  {t:"09:00",k:"consider",name:"Bios Hill",lat:26.4218,lng:127.7966,note:"Arrive at opening · lake boat included, buffalo cart extra",pid:"ChIJ6QGtahAQ5TQRNzWbOSJf9P8"},
+  {t:"11:00",k:"play",name:"Iha Park",lat:26.4186,lng:127.8159,note:"Big slide, five minutes away",pid:"ChIJjdyUEPsP5TQRCD0HV7EegRY",off:true},
+  {t:"11:45",k:"food",name:"Shimabutaya Maeganeku",lat:26.4501,lng:127.8045,note:"Tonkatsu lunch · park in the public lot",pid:"ChIJHy10-rUa5TQRZon3-UITYew"},
+  {t:"13:15",k:"stop",name:"Kaichu-doro to Hamahiga Island",lat:26.3213,lng:127.9586,note:"The sea road across the shallows",pid:"ChIJ9cz4COsJ5TQR0rBb0LBGUWs"},
+  {t:"14:15",k:"stop",name:"Nuchima-su salt factory",lat:26.3604,lng:127.9911,note:"Salt soft-serve and a cliff lookout",pid:"ChIJmXJjre-n5TQRdBzw5FqkNBA"},
+  {t:"18:00",k:"opt",name:"Dinner near Chatan",note:"Easy night"}]},
+ {n:5,dow:"Sun",date:"14 Mar",title:"Quiet-corner Sunday",blurb:"The busiest day of the week, so we skip the big attractions: an old Ryukyu village at opening, sushi lunch, a pottery village and a cliff-top lighthouse in Yomitan.",stops:[
+  {t:"08:30",k:"food",name:"Lawson Chatan Mihama",lat:26.317,lng:127.7597,note:"Breakfast to go",pid:"ChIJM3ahQgQT5TQRMrpXod8yJ_I"},
+  {t:"09:30",k:"stop",name:"Ryukyu Mura",lat:26.4295,lng:127.7753,note:"Old Okinawan village, shows and crafts · arrive at opening",pid:"ChIJMdJgznoQ5TQR7jfRwP4C0o0"},
+  {t:"11:30",k:"food",name:"Butasaburo, Onna no Eki",lat:26.4362,lng:127.7946,note:"Fried pig's trotters snack",pid:"ChIJh5Yplq0b5TQRDfPVc0qTX0w"},
+  {t:"12:00",k:"food",name:"Bisen",lat:26.5137,lng:127.9013,note:"Sushi lunch, 12:00–15:00 · book",pid:"ChIJrZZLCgAB5TQRXcbL1Tf4oOI"},
+  {t:"14:15",k:"stop",name:"Yachimun no Sato",lat:26.4077,lng:127.7540,note:"Pottery village · kilns, little shops, cats · ~1 h",pid:"ChIJk-6fnD0R5TQR6rFMH_YRWgc"},
+  {t:"15:30",k:"stop",name:"Cape Zanpa lighthouse",lat:26.4411,lng:127.7137,note:"Cliffs and lighthouse climb (¥300) · till 16:30",pid:"ChIJ71RebUgX5TQRInS09WnHs8Q"},
+  {t:"17:00",k:"opt",name:"AEON Mall Rycom",lat:26.3156,lng:127.7957,note:"Optional · Pokémon Center · busy on Sundays, keep it short"},
+  {t:"18:30",k:"food",name:"American Village",lat:26.3159,lng:127.7540,note:"Dinner, then Blue Seal ice cream",pid:"ChIJzZoVCAUT5TQRzIueHYt83hs"}]},
+ {n:6,dow:"Mon",date:"15 Mar",title:"Animals by day, lights by night",blurb:"Back to the big sights on a weekday: a slow morning near the hotel, the zoo after lunch, the botanical garden's illumination after dark.",stops:[
+  {t:"08:00",k:"food",name:"FamilyMart Chatan Town Hall",lat:26.3196,lng:127.7598,note:"Breakfast to go",pid:"ChIJ8X57nQMT5TQRIUXBaWWcF0s"},
+  {t:"09:30",k:"opt",name:"Whale watching, Hamagawa pier",lat:26.3285,lng:127.7465,note:"Optional · cancelled if seas are rough"},
+  {t:"11:30",k:"food",name:"Mochi no Tokeshi",lat:26.3299,lng:127.7477,note:"Fresh mochi to take away",pid:"ChIJ_R0b86wT5TQRxWdZ0UgnylU"},
+  {t:"13:15",k:"must",name:"Okinawa Zoo & Museum",lat:26.3277,lng:127.8030,note:"Petting area and kids' science museum",pid:"ChIJDaYAgHMS5TQRC-7ZO_2U5Is"},
+  {t:"16:00",k:"play",name:"Okinawa Comprehensive Athletic Park",lat:26.3055,lng:127.8269,note:"Huge free playground, if time",pid:"ChIJybq-V54N5TQRoQYgLiCRKws",off:true},
+  {t:"17:30",k:"must",name:"Southeast Botanical Gardens",lat:26.3755,lng:127.8066,note:"Tropical Illumination, open till 22:00",pid:"ChIJ12iS29gR5TQRCznHnqmdqpc"}]},
+ {n:7,dow:"Tue",date:"16 Mar",title:"Caves, a castle, last night in Naha",blurb:"South to Okinawa World's limestone cave, tempura with the cats on Ojima, the rebuilt Shuri Castle, then dinner in Naha.",stops:[
+  {t:"07:45",k:"food",name:"Pork Tamago Onigiri Honten",lat:26.3158,lng:127.7537,note:"Breakfast to go · eat in the car on the way south",pid:"ChIJMyrT2Q8T5TQRJgpRbfVw6G8"},
+  {t:"10:15",k:"must",name:"Okinawa World · Gyokusendo Cave",lat:26.1403,lng:127.7494,note:"890 m cave walk, escalator out · Eisa show",pid:"ChIJa3ifUYVp5TQR3QZD1tyLml4"},
+  {t:"12:15",k:"opt",name:"Chinen Cape Park",lat:26.1640,lng:127.8290,note:"Optional ocean viewpoint, free"},
+  {t:"12:45",k:"food",name:"Ojima Island tempura",lat:26.1316,lng:127.7721,note:"Nakamoto tempura, cats everywhere",pid:"ChIJU-B5eJtv5TQR-7TL1E-Yfa0"},
+  {t:"14:15",k:"must",name:"Shuri Castle",lat:26.2170,lng:127.7195,note:"Rebuilt main hall · timed ticket for Tue 16 Mar",pid:"ChIJZ9v0bP5r5TQRi0-esrqficA"},
+  {t:"15:45",k:"consider",name:"Sairaiin Daruma Temple",lat:26.2177,lng:127.7226,note:"Red torii path and daruma dolls, free",pid:"ChIJ57uQcv9r5TQRbW0BrqeSOBk"},
+  {t:"17:15",k:"food",name:"Ocean BOO! Naha",lat:26.2153,lng:127.6759,note:"Agu shabu · or Tamatebako (vegan) · Kokusai St walk",pid:"ChIJDZrn3K1p5TQRFHCZjFobwhk"}]}
+];
+const HOTEL={lat:26.3202,lng:127.7611};
+const KIND={must:["must","Must-go","--must"],consider:["consider","To consider","--consider"],food:["food","Food","--food"],play:["play","Playground if time","--play"],opt:["opt","Optional","#E3E7EC"],hotel:["hotel","Base","--ink"],stop:["","",""]};
+
+/* projection: lng 127.60–128.35, lat 26.05–26.90 */
+const W=480,H=600,L0=127.60,L1=128.35,A0=26.05,A1=26.90;
+const px=(lng)=>((lng-L0)/(L1-L0))*W, py=(lat)=>((A1-lat)/(A1-A0))*H;
+const COAST=[[128.264,26.872],[128.30,26.84],[128.305,26.76],[128.245,26.672],[128.17,26.622],[128.10,26.572],[128.05,26.53],[127.99,26.49],[127.94,26.455],[127.88,26.432],[127.832,26.416],[127.842,26.39],[127.862,26.372],[127.89,26.36],[127.93,26.345],[127.91,26.325],[127.86,26.30],[127.82,26.27],[127.80,26.23],[127.77,26.20],[127.80,26.185],[127.83,26.165],[127.79,26.14],[127.75,26.122],[127.70,26.095],[127.665,26.08],[127.655,26.11],[127.66,26.15],[127.643,26.19],[127.662,26.215],[127.69,26.24],[127.72,26.27],[127.742,26.30],[127.748,26.34],[127.737,26.38],[127.712,26.41],[127.713,26.44],[127.765,26.437],[127.80,26.452],[127.835,26.485],[127.85,26.507],[127.89,26.528],[127.935,26.548],[127.955,26.59],[127.92,26.603],[127.87,26.61],[127.84,26.632],[127.858,26.665],[127.872,26.698],[127.90,26.716],[127.94,26.703],[127.99,26.70],[128.02,26.682],[128.032,26.652],[128.09,26.69],[128.13,26.74],[128.18,26.80],[128.23,26.85]];
+const ISLANDS=[[128.016,26.711,8],[127.958,26.322,6],[127.985,26.36,7],[127.772,26.129,3.5],[127.94,26.38,4]];
+const NS="http://www.w3.org/2000/svg";
+const svg=document.getElementById("map");
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
+function smooth(pts,closed,k){ // catmull-rom to bezier
+  k=k||6;
+  const P=pts.map(p=>[px(p[0]),py(p[1])]);const n=P.length;let d=`M${P[0][0].toFixed(1)},${P[0][1].toFixed(1)}`;
+  const g=i=>closed?P[(i+n)%n]:P[Math.max(0,Math.min(n-1,i))];
+  for(let i=0;i<(closed?n:n-1);i++){const p0=g(i-1),p1=g(i),p2=g(i+1),p3=g(i+2);
+    const c1=[p1[0]+(p2[0]-p0[0])/k,p1[1]+(p2[1]-p0[1])/k],c2=[p2[0]-(p3[0]-p1[0])/k,p2[1]-(p3[1]-p1[1])/k];
+    d+=` C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;}
+  return d+(closed?"Z":"");}
+// base map
+const defs=el("defs",{});
+const pat=el("pattern",{id:"waves",width:"28",height:"14",patternUnits:"userSpaceOnUse"},defs);
+el("path",{d:"M0 10 Q7 4 14 10 T28 10",fill:"none",stroke:"#A9CDD2","stroke-width":"1.2"},pat);
+el("rect",{x:0,y:0,width:W,height:H,fill:"url(#waves)"});
+const coast=smooth(COAST,true);
+el("path",{d:coast,fill:"none",stroke:"#D9EEEC","stroke-width":"16","stroke-linejoin":"round"}); // reef halo
+el("path",{d:coast,fill:"var(--land)",stroke:"var(--ink)","stroke-width":"1.6","stroke-linejoin":"round"});
+ISLANDS.forEach(([lo,la,r])=>{el("circle",{cx:px(lo),cy:py(la),r:r+5,fill:"#D9EEEC"});el("circle",{cx:px(lo),cy:py(la),r,fill:"var(--land)",stroke:"var(--ink)","stroke-width":"1.3"});});
+[["Naha",127.67,26.205,-34,4],["Chatan",127.76,26.318,8,4],["Nago",127.98,26.59,10,0],["Motobu",127.86,26.655,-48,0],["Onna",127.82,26.47,10,-4],["Nanjo",127.77,26.155,8,10],["Uruma",127.87,26.385,6,0],["Kouri",128.016,26.711,10,-8]].forEach(([n,lo,la,dx,dy])=>{const t=el("text",{x:px(lo)+dx,y:py(la)+dy,class:"place-label"});t.textContent=n;});
+// hotel star
+const hs=el("g",{transform:`translate(${px(HOTEL.lng)},${py(HOTEL.lat)})`});
+el("path",{d:"M0,-9 L2.6,-2.8 9,-2.8 3.8,1.2 5.8,7.6 0,3.8 -5.8,7.6 -3.8,1.2 -9,-2.8 -2.6,-2.8Z",fill:"var(--ink)"},hs);
+const layer=el("g",{id:"layer"});
+
+function gmapsStop(s){return s.pid?`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.name)}&query_place_id=${s.pid}`:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.lat+","+s.lng)}`}
+function gmapsDay(d){const r=d.stops.filter(s=>s.lat&&!s.off&&s.k!=="opt");const pts=[HOTEL,...r.filter(s=>s.k!=="hotel")];
+  if(d.n===1){pts.shift();} else {pts.push(HOTEL);}
+  const f=p=>`${p.lat},${p.lng}`;const way=pts.slice(1,-1).slice(0,9).map(f).join("|");
+  return `https://www.google.com/maps/dir/?api=1&origin=${f(pts[0])}&destination=${f(pts[pts.length-1])}${way?`&waypoints=${encodeURIComponent(way)}`:""}&travelmode=driving`;}
+
+function routePts(d){let r=d.stops.filter(s=>s.lat&&!s.off&&s.k!=="opt"&&s.k!=="hotel").map(s=>[s.lng,s.lat]);
+  if(d.n!==1)r=[[HOTEL.lng,HOTEL.lat],...r,[HOTEL.lng,HOTEL.lat]]; else r=[...r.slice(0,4),[HOTEL.lng,HOTEL.lat],...r.slice(4)];
+  return r;}
+
+const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function drawDay(d){
+  layer.innerHTML="";
+  DAYS.forEach(o=>{if(o.n!==d.n)el("path",{d:smooth(routePts(o),false,14),class:"route faint",style:"stroke:#7FA7B3"},layer)});
+  const p=el("path",{d:smooth(routePts(d),false,14),class:"route"},layer);
+  if(!reduce&&p.getTotalLength){const len=p.getTotalLength();p.style.strokeDasharray=len;p.style.strokeDashoffset=len;p.getBoundingClientRect();p.style.transition="stroke-dashoffset 1.6s ease-in-out";requestAnimationFrame(()=>{p.style.strokeDashoffset=0});}
+  let i=0;
+  d.stops.forEach((s,idx)=>{if(!s.lat)return;const num=(s.off||s.k==="opt"||s.k==="hotel")?null:++i;s._num=num;
+    const g=el("g",{class:"pin",transform:`translate(${px(s.lng)},${py(s.lat)})`,"data-i":idx,tabindex:"-1"},layer);
+    const fill=s.k==="stop"?"var(--paper-2)":(KIND[s.k][2].startsWith("--")?`var(${KIND[s.k][2]})`:KIND[s.k][2]);
+    if(s.k==="hotel")return g.remove();
+    el("circle",{r:num?8.5:5,fill},g);
+    if(num){const t=el("text",{},g);t.textContent=num;}
+    g.addEventListener("mouseenter",()=>hl(idx,true));g.addEventListener("mouseleave",()=>hl(idx,false));
+    g.addEventListener("click",()=>{const li=document.getElementById("s"+idx);li&&li.scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});hl(idx,true);setTimeout(()=>hl(idx,false),1400);});
+  });
+}
+function hl(idx,on){const g=layer.querySelector(`.pin[data-i="${idx}"]`);g&&g.classList.toggle("hl",on);const li=document.getElementById("s"+idx);li&&li.classList.toggle("hl",on);}
+
+const panel=document.getElementById("panel");
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function renderDay(d){
+  drawDay(d);
+  const items=d.stops.map((s,idx)=>{const k=KIND[s.k];const num=s._num;
+    const name=s.lat?`<a href="${gmapsStop(s)}" target="_blank" rel="noopener">${esc(s.name)}</a>`:esc(s.name);
+    return `<li class="stop ${k[0]}" id="s${idx}" data-i="${idx}"><div class="t">${s.t}</div><div class="n ${num?"":"none"}">${num||(s.k==="hotel"?"★":"")}</div><div><h3>${name}${k[1]?`<span class="tag">${k[1]}</span>`:""}</h3><p>${esc(s.note||"")}</p></div></li>`}).join("");
+  panel.innerHTML=`<div class="date">Day ${d.n} · ${d.dow} ${d.date}</div><h2>${esc(d.title)}</h2><p class="blurb">${esc(d.blurb)}</p>
+   <div class="actions"><a class="go" href="${gmapsDay(d)}" target="_blank" rel="noopener">Navigate this day in Google Maps →</a><small>Back by 21:00</small></div>
+   <ol class="stops">${items}<li class="stop hotel"><div class="t">by 21:00</div><div class="n none">★</div><div><h3>Back at Aqua Palace<span class="tag">Base</span></h3><p>Rest, pack bags for tomorrow</p></div></li></ol>`;
+  panel.querySelectorAll(".stop[data-i]").forEach(li=>{const i=li.dataset.i;li.addEventListener("mouseenter",()=>hl(i,true));li.addEventListener("mouseleave",()=>hl(i,false));});
+}
+function renderWeek(){
+  layer.innerHTML="";
+  DAYS.forEach(o=>el("path",{d:smooth(routePts(o),false,14),class:"route",style:"opacity:.8;stroke-width:2.4"},layer));
+  DAYS.forEach(o=>o.stops.forEach(s=>{if(s.k==="must"&&s.lat){const g=el("g",{class:"pin",transform:`translate(${px(s.lng)},${py(s.lat)})`},layer);el("circle",{r:6,fill:"var(--must)"},g);}}));
+  panel.innerHTML=`<div class="date">The whole week · 10–16 Mar</div><h2>Seven days, nine must-gos</h2><p class="blurb">Yellow dots are the must-go stops. Tap a day to see its route.</p><div class="week">${DAYS.map(o=>`<button data-n="${o.n}"><div class="d">${o.dow} ${o.date.split(" ")[0]}<small>Day ${o.n}</small></div><div class="m"><b>${esc(o.title)}</b>${o.stops.filter(s=>s.k==="must").map(s=>"★ "+esc(s.name)).join(" · ")||"No must-gos — easy day"}</div></button>`).join("")}</div>`;
+  panel.querySelectorAll(".week button").forEach(b=>b.addEventListener("click",()=>go("day-"+b.dataset.n)));
+}
+
+const tabs=document.getElementById("tabs");
+const views=[{id:"week",label:"Overview",sub:"All 7 days"},...DAYS.map(d=>({id:"day-"+d.n,label:"Day "+d.n,sub:d.dow+" "+d.date}))];
+views.forEach(v=>{const b=document.createElement("button");b.className="tab";b.setAttribute("role","tab");b.id="tab-"+v.id;b.innerHTML=`<b>${v.label}</b>${v.sub}`;b.addEventListener("click",()=>go(v.id));tabs.appendChild(b);});
+function show(id){const d=DAYS.find(x=>"day-"+x.n===id);views.forEach(v=>document.getElementById("tab-"+v.id).setAttribute("aria-selected",String(v.id===(d?id:"week"))));if(d)renderDay(d);else renderWeek();
+  const t=document.getElementById("tab-"+(d?id:"week"));t&&t.scrollIntoView({inline:"nearest",block:"nearest"});}
+function go(id){if(location.hash!=="#"+id){location.hash=id;}else show(id);}
+window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
+show(location.hash.slice(1)||"day-1");
+
+// countdown
+const dep=new Date("2027-03-10T01:10:00+08:00");
+function tick(){const ms=dep-new Date();const cd=document.getElementById("cd"),l=document.getElementById("cdl");
+  if(ms>0){cd.textContent=Math.ceil(ms/86400000);l.textContent="days until we fly from Changi";}
+  else if(ms>-14*86400000){cd.textContent="Now";l.textContent="We're on the trip!";}
+  else{cd.textContent="✓";l.textContent="Trip done. What a week.";}}
+tick();setInterval(tick,60000);
+})();
+</script>
+</body>
+</html>
