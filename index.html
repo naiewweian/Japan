@@ -194,6 +194,11 @@ ol.stops{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .tag.keep{background:#DDF1E3;color:#14532D;margin:0}
 .tag.back{background:#F1F2F6;color:#56607A;margin:0}
 
+.sechead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px 20px;margin-bottom:20px}
+.sechead .secsub{margin:0}
+.held .sechead{margin-bottom:4px}
+.go.bk{background:#003580;white-space:nowrap}
+.go.bk:hover{background:#00224F}
 /* notes */
 .more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 @media (max-width:900px){.more{grid-template-columns:1fr}}
@@ -260,7 +265,7 @@ footer .wrap{padding-top:24px;padding-bottom:28px;display:flex;flex-wrap:wrap;ju
 <section class="band alt" aria-labelledby="fl-h"><div class="wrap"><h2 class="sec" id="fl-h">Flights</h2><p class="secsub">Who is on which flight. Booking references are kept off this page.</p><div class="flgrid"><div class="flc"><div class="d">Wed 10 Mar</div><b class="no">Scoot TR834</b><div class="rt">Singapore 01:10 → Okinawa 08:00</div><div class="who"><span>Wei Zhe</span><span>Amelia</span><span>Dad</span><span>Siew Kuan</span><span>Wilson</span><span>Zhiyan</span><span>Yikai</span><span>Wei An</span><span>Regina</span><span>Xuanting</span></div><div class="st ok">Booked · 2 bookings: Wei Zhe booked his 3, Wei An booked the other 7</div></div><div class="flc"><div class="d">Wed 17 Mar</div><b class="no">JAL JL904</b><div class="rt">Okinawa 11:15 → Tokyo Haneda 13:30</div><div class="who"><span>Wei Zhe</span><span>Amelia</span><span>Dad</span><span>Siew Kuan</span><span>Wilson</span><span>Zhiyan</span><span>Yikai</span><span>Wei An</span><span>Regina</span><span>Xuanting</span></div><div class="st todo">To book (backup JL906 11:35)</div></div><div class="flc"><div class="d">Sat 20 Mar</div><b class="no">Flight TBC</b><div class="rt">Tokyo → Singapore</div><div class="who"><span>Siew Kuan</span><span>Wilson</span><span>Zhiyan</span><span>Yikai</span></div><div class="st todo">To book</div></div><div class="flc"><div class="d">Tue 23 Mar</div><b class="no">ZIPAIR ZG053</b><div class="rt">Tokyo Narita 16:35 → Singapore 23:10</div><div class="who"><span>Wei Zhe</span><span>Amelia</span><span>Dad</span><span>Wei An</span><span>Regina</span><span>Xuanting</span></div><div class="st ok">Booked</div></div></div></div></div></section>
 
 <section class="band" aria-labelledby="stays-h"><div class="wrap">
-  <h2 class="sec" id="stays-h">Where we're staying</h2><p class="secsub">Two bases: an apartment in Chatan for Okinawa, a hotel by Hamamatsucho Station for Tokyo.</p>
+  <h2 class="sec" id="stays-h">Where we're staying</h2><div class="sechead"><p class="secsub">Two bases: an apartment in Chatan for Okinawa, a hotel by Hamamatsucho Station for Tokyo.</p><a class="go bk" href="https://secure.booking.com/mytrips.html" target="_blank" rel="noopener">Open our bookings on Booking.com ↗</a></div>
   <div class="staygrid">
     <article class="stay">
       <div class="when">Okinawa · Wed 10 – Wed 17 Mar · 7 nights</div>
@@ -291,8 +296,8 @@ footer .wrap{padding-top:24px;padding-bottom:28px;display:flex;flex-wrap:wrap;ju
   </div>
 
   <div class="held">
-    <h3>All bookings on hold right now</h3>
-    <p>Every stay currently booked on Booking.com, including the backups we will cancel. Nothing is charged until the free-cancellation date. Prices are Booking.com's SGD estimates; the card is charged in yen. Use "Room photos" to see each property.</p>
+    <div class="sechead"><h3>All bookings on hold right now</h3><a class="ph" href="https://secure.booking.com/mytrips.html" target="_blank" rel="noopener">Manage on Booking.com ↗</a></div>
+    <p>Every stay currently booked on Booking.com, including the backups we will cancel. Nothing is charged until the free-cancellation date. Prices are Booking.com's SGD estimates; the card is charged in yen. Sign in to Booking.com (Wei An's account) to see confirmations or cancel. Use "Room photos" to see each property.</p>
     <h4>Okinawa · free cancellation until the date shown</h4>
     <div class="tblwrap"><table><thead><tr><th></th><th>Property &amp; rooms</th><th>Booked for</th><th>Dates</th><th>Free cancel until</th><th>Price</th></tr></thead><tbody><tr><td><span class="tag keep">Staying</span></td><td><b>Aqua Palace Chatan by Coldio Premium</b><br>2 × Annex apartment<br><a class="ph" href="https://www.booking.com/hotel/jp/coldio-aqua-palace-chatan.html" target="_blank" rel="noopener">Room photos ↗</a></td><td>3 adults · 4 adults + 3 children</td><td class="d">10–17 Mar</td><td>8 Feb</td><td class="r">S$4,017</td></tr><tr><td><span class="tag back">Backup</span></td><td><b>Aqua Palace Chatan by Coldio Premium</b><br>2 × Premium Suite Condo<br><a class="ph" href="https://www.booking.com/hotel/jp/coldio-aqua-palace-chatan.html" target="_blank" rel="noopener">Room photos ↗</a></td><td>10 guests</td><td class="d">10–17 Mar</td><td>2 Mar</td><td class="r">≈ S$4,146</td></tr><tr><td><span class="tag back">Backup</span></td><td><b>The Hotel Chatan by Sunrest Resort</b><br>2 × Royal Suite Condo (upper floor)<br><a class="ph" href="https://www.booking.com/hotel/jp/bei-gu-hiruzu.html" target="_blank" rel="noopener">Room photos ↗</a></td><td>10 guests</td><td class="d">10–17 Mar</td><td>2 Mar</td><td class="r">≈ S$4,208</td></tr><tr><td><span class="tag back">Backup</span></td><td><b>Private Condo Chatan Jagaru by Coldio Premium</b><br>Premium Suite Condo + Premium Suite Condo 4-Bed<br><a class="ph" href="https://www.expedia.com.sg/h59911243.Hotel-Information" target="_blank" rel="noopener">Room photos ↗</a></td><td>10 guests</td><td class="d">10–17 Mar</td><td>2 Mar</td><td class="r">≈ S$3,330</td></tr><tr><td><span class="tag back">Backup</span></td><td><b>M´s Stay Okinawa</b><br>2 × Two-Bedroom Apartment (parking ¥1,000/stay)<br><a class="ph" href="https://www.booking.com/hotel/jp/s-stay.html" target="_blank" rel="noopener">Room photos ↗</a></td><td>10 guests</td><td class="d">10–17 Mar</td><td>2 Mar</td><td class="r">≈ S$4,787</td></tr></tbody></table></div>
     <h4>Tokyo · Hotel Mystays Premier Hamamatsucho · free cancellation until 16 Feb <a class="ph" href="https://www.booking.com/hotel/jp/art-hotels-hamamatsucho.html" target="_blank" rel="noopener">Room photos ↗</a></h4>
